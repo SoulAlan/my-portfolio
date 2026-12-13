@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Mulish, Raleway, Roboto } from 'next/font/google';
 import '../globals.css';
 import ChatWidget from '@/components/ChatWidget';
-import { getDictionary, skills } from '@/content/dictionaries';
+import RevealObserver from '@/components/RevealObserver';
+import ScrollTop from '@/components/ScrollTop';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import { getDictionary, getProjects, skills } from '@/content/dictionaries';
 import { SITE_URL, isLocale, locales, site } from '@/content/site';
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+const roboto = Roboto({ variable: '--font-roboto', subsets: ['latin'], weight: ['300', '400', '500', '700'] });
+const mulish = Mulish({ variable: '--font-mulish', subsets: ['latin'] });
+const raleway = Raleway({ variable: '--font-raleway', subsets: ['latin'], weight: ['500', '600', '700'] });
 
 export const dynamicParams = false;
 
@@ -66,15 +71,28 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const t = getDictionary(locale);
+
   return (
-    <html lang={locale}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        {/* Lets CSS hide reveal-on-scroll content only when JS is running. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className={`${roboto.variable} ${mulish.variable} ${raleway.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-1/2 focus:-translate-x-1/2 focus:z-[1000] focus:px-4 focus:py-2 focus:rounded-full focus:bg-accent focus:text-white">
+          {t.skipToContent}
+        </a>
+        <SiteHeader locale={locale} t={t.ui} switchLanguage={t.switchLanguage} />
         {children}
-        <ChatWidget locale={locale} t={getDictionary(locale).chat} email={site.email} />
+        <SiteFooter locale={locale} t={t} projects={getProjects(locale).filter((p) => p.flagship).slice(0, 5)} />
+        <RevealObserver />
+        <ScrollTop label={t.ui.scrollTop} />
+        <ChatWidget locale={locale} t={t.chat} email={site.email} />
       </body>
     </html>
   );

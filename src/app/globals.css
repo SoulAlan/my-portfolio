@@ -1,32 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design tokens — dark editorial palette with a coral accent. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep: #060606;
+  --color-bg: #141414;
+  --color-surface: #1c1c1c;
+  --color-elevated: #252525;
+  --color-ink: #d9d9d9;
+  --color-muted: #9a9a9a;
+  --color-heading: #ededed;
+  --color-accent: #ff4d4f;
+  --color-accent-hover: #e63e40;
+  --color-blush: #ff6b9d;
+  --color-line: rgb(217 217 217 / 0.1);
+
+  --font-sans: var(--font-roboto), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-mulish), var(--font-roboto), sans-serif;
+  --font-nav: var(--font-raleway), var(--font-roboto), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-/* Floating buttons (time zones, theme, language, chat) fade out on phones and
-   tablets while the flow demo canvas is on screen, so they don't cover it.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent), transparent 60%);
+  color: #fff;
+}
+
+/* Anchored sections clear the fixed header. */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Reveal on scroll. Only hidden once JS has flagged <html>, so content is
+   never invisible without JavaScript. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal="zoom"] {
+  transform: scale(0.94);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Typed text cursor in the hero. */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typed-caret {
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+/* Light sweep on accent bars. */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Floating buttons (chat, back to top) fade out on phones and tablets while
+   the flow demo canvas is on screen, so they don't cover it.
    FlowPlayground sets data-flow-focus on <html>. */
 .floating-ui {
   transition: opacity 0.2s ease;

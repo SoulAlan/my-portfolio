@@ -8,7 +8,6 @@ import { site, type Locale } from '@/content/site';
 interface ContactFormProps {
   locale: Locale;
   t: Dictionary['contact']['form'];
-  isDarkMode: boolean;
   // Keeps label/input ids unique when the form appears in more than one place.
   idPrefix: string;
   autoFocus?: boolean;
@@ -17,7 +16,7 @@ interface ContactFormProps {
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'invalid';
 
-const ContactForm: React.FC<ContactFormProps> = ({ locale, t, isDarkMode, idPrefix, autoFocus = false, showTitle = true }) => {
+const ContactForm: React.FC<ContactFormProps> = ({ locale, t, idPrefix, autoFocus = false, showTitle = true }) => {
   const [status, setStatus] = useState<Status>('idle');
   const nameRef = useRef<HTMLInputElement>(null);
 
@@ -50,15 +49,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ locale, t, isDarkMode, idPref
     }
   };
 
-  const input = `w-full px-4 py-3 rounded-lg border outline-none focus:ring-2 focus:ring-orange-500 ${isDarkMode
-    ? 'bg-gray-900 border-gray-700 text-white placeholder-gray-500'
-    : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'}`;
-  const label = `block text-sm font-medium mb-1 ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`;
+  const input = 'w-full rounded-lg border border-white/10 bg-bg px-4 py-3 text-heading placeholder-muted outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent';
+  const label = 'mb-1.5 block text-sm font-medium text-ink/85';
   const id = (field: string) => `${idPrefix}-${field}`;
 
   return (
     <form onSubmit={handleSubmit} noValidate className="text-left">
-      {showTitle && <h3 className="text-2xl font-semibold mb-6 text-orange-400">{t.title}</h3>}
+      {showTitle && <h3 className="mb-6 text-2xl font-bold">{t.title}</h3>}
       <div className="grid md:grid-cols-2 gap-4 mb-4">
         <div>
           <label htmlFor={id('name')} className={label}>{t.name}</label>
@@ -83,17 +80,17 @@ const ContactForm: React.FC<ContactFormProps> = ({ locale, t, isDarkMode, idPref
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 disabled:opacity-60 px-8 py-3 rounded-full text-white font-medium transition-all"
+        className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover disabled:opacity-60"
       >
         <Send size={18} aria-hidden />
         {status === 'sending' ? t.sending : t.send}
       </button>
 
       <p role="status" aria-live="polite" className="mt-4 text-sm min-h-5">
-        {status === 'sent' && <span className="text-green-500">{t.success}</span>}
-        {status === 'invalid' && <span className="text-red-400">{t.invalid}</span>}
+        {status === 'sent' && <span className="text-emerald-400">{t.success}</span>}
+        {status === 'invalid' && <span className="text-accent">{t.invalid}</span>}
         {status === 'error' && (
-          <span className="text-red-400">
+          <span className="text-accent">
             {t.error} <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>
           </span>
         )}

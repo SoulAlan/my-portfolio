@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ExternalLink, Languages, Lock, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Lock, Mail } from 'lucide-react';
 import { getDictionary, getProject, getProjects, projectSlugs } from '@/content/dictionaries';
 import { isLocale, locales, site } from '@/content/site';
 
@@ -42,8 +42,11 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/projects
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-12">
-      <h2 className="text-2xl font-semibold mb-4 text-orange-400">{title}</h2>
+    <section className="mb-14" data-reveal>
+      <h2 className="mb-5 flex items-center gap-3 text-2xl font-bold">
+        <span className="h-6 w-1 rounded-full bg-accent" aria-hidden />
+        {title}
+      </h2>
       {children}
     </section>
   );
@@ -53,8 +56,10 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-gray-300">
-          <span className="text-orange-500 mt-0.5" aria-hidden>✓</span>
+        <li key={item} className="flex items-start gap-3 leading-relaxed">
+          <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent" aria-hidden>
+            <Check size={13} />
+          </span>
           <span>{item}</span>
         </li>
       ))}
@@ -70,141 +75,150 @@ export default async function CaseStudyPage({ params }: PageProps<'/[locale]/pro
 
   const t = getDictionary(locale);
   const c = t.caseStudy;
-  const otherLocale = locale === 'en' ? 'es' : 'en';
   const others = getProjects(locale).filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <header className="max-w-4xl mx-auto px-4 pt-8 flex items-center justify-between gap-4">
-        <Link href={`/${locale}#projects`} className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-orange-400">
-          <ArrowLeft size={16} aria-hidden />
-          {c.back}
-        </Link>
-        <Link
-          href={`/${otherLocale}/projects/${slug}`}
-          hrefLang={otherLocale}
-          aria-label={t.switchLanguage.aria}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-gray-800 hover:bg-gray-700 text-blue-400 text-sm font-semibold"
-        >
-          <Languages size={16} aria-hidden />
-          {otherLocale.toUpperCase()}
-        </Link>
-      </header>
-
-      <main className="max-w-4xl mx-auto px-4 py-12">
-        <div className="mb-10">
+    <main id="main" className="min-h-screen pt-[72px]">
+      {/* Page title with breadcrumbs */}
+      <div className="relative overflow-hidden border-b border-line bg-deep">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_80%_0%,rgba(255,77,79,0.16),transparent_70%)]" />
+        <div className="relative mx-auto max-w-[1200px] px-5 py-14 md:py-20">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex flex-wrap items-center gap-2.5 text-sm">
+              <li><Link href={`/${locale}`} className="text-accent hover:text-accent-hover">{t.ui.nav.home}</Link></li>
+              <li className="text-ink/30" aria-hidden>/</li>
+              <li><Link href={`/${locale}#projects`} className="text-accent hover:text-accent-hover">{t.ui.nav.projects}</Link></li>
+              <li className="text-ink/30" aria-hidden>/</li>
+              <li aria-current="page" className="line-clamp-1 text-ink/70">{project.title.split(' — ')[0]}</li>
+            </ol>
+          </nav>
           {project.isPrivate && (
-            <p className="inline-flex items-center gap-1.5 text-xs text-gray-400 mb-4">
+            <p className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted">
               <Lock size={12} aria-hidden />
               {c.privateNote}
             </p>
           )}
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent leading-tight">
-            {project.title}
-          </h1>
-          <p className="text-lg text-gray-300 leading-relaxed">{project.summary}</p>
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-medium transition-transform hover:scale-105"
-            >
-              {project.urlRequiresLogin ? c.openApp : c.visitSite}
-              <ExternalLink size={16} aria-hidden />
-            </a>
+          <h1 className="mb-6 max-w-4xl text-[2.25rem] font-bold leading-tight tracking-tight md:text-5xl">{project.title}</h1>
+          <p className="max-w-3xl text-lg leading-relaxed text-ink/80">{project.summary}</p>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0">
+          {project.challenge && (
+            <Section title={c.challenge}>
+              <p className="leading-[1.8]">{project.challenge}</p>
+            </Section>
           )}
+
+          <Section title={c.built}>
+            <Bullets items={project.details} />
+          </Section>
+
+          {project.architecture?.length ? (
+            <Section title={c.architecture}>
+              <Bullets items={project.architecture} />
+            </Section>
+          ) : null}
+
+          {project.decisions?.length ? (
+            <Section title={c.decisions}>
+              <Bullets items={project.decisions} />
+            </Section>
+          ) : null}
+
+          {project.results?.length ? (
+            <Section title={c.results}>
+              <Bullets items={project.results} />
+            </Section>
+          ) : null}
+
+          {project.images?.length ? (
+            <Section title={c.screenshots}>
+              <div className="grid gap-6">
+                {project.images.map((img) => (
+                  <Image
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt[locale]}
+                    width={img.width}
+                    height={img.height}
+                    sizes="(min-width: 1200px) 800px, 100vw"
+                    className="rounded-xl border border-line"
+                  />
+                ))}
+              </div>
+            </Section>
+          ) : null}
         </div>
 
-        {project.metric && (
-          <div className="mb-12 p-6 rounded-xl border border-green-500/30 bg-green-500/10">
-            <p className="text-xs uppercase tracking-wide text-green-400 mb-1">{c.keyResult}</p>
-            <p className="text-2xl font-semibold text-green-300">{project.metric}</p>
-          </div>
-        )}
-
-        {project.challenge && (
-          <Section title={c.challenge}>
-            <p className="text-gray-300 leading-relaxed">{project.challenge}</p>
-          </Section>
-        )}
-
-        <Section title={c.built}>
-          <Bullets items={project.details} />
-        </Section>
-
-        {project.architecture?.length ? (
-          <Section title={c.architecture}>
-            <Bullets items={project.architecture} />
-          </Section>
-        ) : null}
-
-        {project.decisions?.length ? (
-          <Section title={c.decisions}>
-            <Bullets items={project.decisions} />
-          </Section>
-        ) : null}
-
-        {project.results?.length ? (
-          <Section title={c.results}>
-            <Bullets items={project.results} />
-          </Section>
-        ) : null}
-
-        {project.images?.length ? (
-          <Section title={c.screenshots}>
-            <div className="grid gap-6">
-              {project.images.map((img) => (
-                <Image
-                  key={img.src}
-                  src={img.src}
-                  alt={img.alt[locale]}
-                  width={img.width}
-                  height={img.height}
-                  sizes="(min-width: 896px) 864px, 100vw"
-                  className="rounded-lg border border-orange-500/30"
-                />
+        {/* Project sidebar */}
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-line bg-surface p-7">
+            {project.metric && (
+              <div className="mb-6 border-b border-line pb-6">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-[2px] text-accent">{c.keyResult}</p>
+                <p className="text-lg font-semibold text-emerald-400">{project.metric}</p>
+              </div>
+            )}
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[2px] text-accent">{c.stack}</p>
+            <ul className="mb-6 flex flex-wrap gap-2">
+              {project.tech.map((tech) => (
+                <li key={tech} className="rounded-xl border border-accent/15 bg-accent/[0.08] px-3 py-1 text-xs font-medium text-accent">{tech}</li>
               ))}
-            </div>
-          </Section>
-        ) : null}
+            </ul>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-[15px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover"
+              >
+                {project.urlRequiresLogin ? c.openApp : c.visitSite}
+                <ExternalLink size={16} aria-hidden />
+              </a>
+            )}
+          </div>
 
-        <Section title={c.stack}>
-          <ul className="flex flex-wrap gap-2">
-            {project.tech.map((tech) => (
-              <li key={tech} className="bg-gradient-to-r from-red-500/20 to-orange-500/20 border border-red-500/30 px-3 py-1 rounded-full text-sm text-red-300">
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </Section>
+          <div className="mt-6 rounded-2xl bg-gradient-to-br from-accent to-[#c4508f] p-7 text-white">
+            <h2 className="mb-2 text-xl font-bold text-white">{c.ctaTitle}</h2>
+            <p className="mb-5 text-sm text-white/85">{c.ctaText}</p>
+            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 break-all rounded-full bg-white px-5 py-2.5 text-sm font-bold text-accent transition-transform hover:-translate-y-0.5">
+              <Mail size={16} aria-hidden />
+              {t.contact.emailMe}
+            </a>
+          </div>
+        </aside>
+      </div>
 
-        <div className="p-6 rounded-xl bg-gray-800 border border-gray-700 mb-16">
-          <h2 className="text-xl font-semibold mb-2">{c.ctaTitle}</h2>
-          <p className="text-gray-400 mb-4">{c.ctaText}</p>
-          <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 font-mono">
-            <Mail size={16} aria-hidden />
-            {site.email}
-          </a>
-        </div>
-
-        <nav aria-label={c.otherProjects}>
-          <h2 className="text-xl font-semibold mb-4">{c.otherProjects}</h2>
-          <ul className="grid md:grid-cols-3 gap-4">
+      <nav aria-label={c.otherProjects} className="border-t border-line bg-deep">
+        <div className="mx-auto max-w-[1200px] px-5 py-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-2xl font-bold">{c.otherProjects}</h2>
+            <Link href={`/${locale}#projects`} className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-accent">
+              <ArrowLeft size={16} aria-hidden />
+              {c.back}
+            </Link>
+          </div>
+          <ul className="grid gap-5 md:grid-cols-3">
             {others.map((p) => (
               <li key={p.slug}>
-                <Link href={`/${locale}/projects/${p.slug}`} className="group flex flex-col h-full p-4 rounded-lg bg-gray-800 border border-orange-500/20 hover:border-orange-500/50">
-                  <span className="text-orange-400 font-medium mb-2">{p.title}</span>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm text-gray-400 group-hover:text-orange-300">
+                <Link
+                  href={`/${locale}/projects/${p.slug}`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent"
+                >
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
+                  <span className="mb-4 font-semibold text-heading">{p.title}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 group-hover:text-accent">
                     {t.projects.readCaseStudy}
-                    <ArrowRight size={14} aria-hidden />
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden />
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </nav>
-      </main>
-    </div>
+        </div>
+      </nav>
+    </main>
   );
 }

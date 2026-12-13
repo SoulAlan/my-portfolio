@@ -33,7 +33,6 @@ type StepData = {
   isEnd?: boolean;
   // Phones: handles on top/bottom so the flow reads downwards.
   vertical: boolean;
-  dark: boolean;
   hint: boolean;
   solved: boolean;
 };
@@ -48,32 +47,32 @@ const icons: Record<NodeKey, React.ElementType> = {
   template: FileText,
 };
 
-const handleStyle: React.CSSProperties = { width: 18, height: 18, background: '#f97316', border: '3px solid #fff' };
+const handleStyle: React.CSSProperties = { width: 18, height: 18, background: '#ff4d4f', border: '3px solid #fff' };
 
 function StepNodeView({ data }: NodeProps<StepNode>) {
   const Icon = icons[data.icon];
   const numbered = data.step !== undefined;
   const glow = data.solved && numbered
-    ? 'ring-4 ring-green-400/70 border-green-400'
+    ? 'ring-4 ring-emerald-400/60 border-emerald-400'
     : data.hint && numbered
-      ? 'ring-4 ring-orange-400/60 animate-pulse border-orange-500'
+      ? 'ring-4 ring-accent/50 animate-pulse border-accent'
       : numbered
-        ? 'border-orange-500'
-        : data.dark ? 'border-gray-600' : 'border-gray-300';
+        ? 'border-accent'
+        : 'border-white/15';
 
   return (
-    <div className={`relative w-[190px] rounded-xl border-2 px-4 py-3 shadow-lg transition-all ${glow} ${data.dark ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}>
+    <div className={`relative w-[190px] rounded-xl border-2 bg-surface px-4 py-3 text-heading shadow-lg shadow-black/40 transition-all ${glow}`}>
       {!data.isStart && <Handle type="target" position={data.vertical ? Position.Top : Position.Left} style={handleStyle} />}
       {numbered && (
-        <span className="absolute -top-3 -left-3 w-7 h-7 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-sm font-bold flex items-center justify-center shadow">
+        <span className="absolute -top-3 -left-3 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent to-[#d64563] text-sm font-bold text-white shadow">
           {data.step}
         </span>
       )}
       <div className="flex items-center gap-2">
-        <Icon size={18} className={numbered ? 'text-orange-500' : 'text-gray-400'} aria-hidden />
+        <Icon size={18} className={numbered ? 'text-accent' : 'text-muted'} aria-hidden />
         <span className="font-semibold text-sm leading-tight">{data.title}</span>
       </div>
-      <p className={`text-xs mt-1 ${data.dark ? 'text-gray-400' : 'text-gray-500'}`}>{data.sub}</p>
+      <p className="mt-1 text-xs text-muted">{data.sub}</p>
       {!data.isEnd && <Handle type="source" position={data.vertical ? Position.Bottom : Position.Right} style={handleStyle} />}
     </div>
   );
@@ -106,10 +105,9 @@ interface FlowPlaygroundProps {
   locale: Locale;
   t: Dictionary['flowGame'];
   formT: Dictionary['contact']['form'];
-  isDarkMode: boolean;
 }
 
-const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDarkMode }) => {
+const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT }) => {
   const [narrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
   const [hint, setHint] = useState(false);
   const [previewStep, setPreviewStep] = useState(0);
@@ -139,9 +137,9 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
         id: s.id,
         type: 'step',
         position: layouts[narrow ? 'narrow' : 'wide'][s.id],
-        data: { ...t.nodes[s.id], icon: s.id, step: s.step, isStart: s.isStart, isEnd: s.isEnd, vertical: narrow, dark: isDarkMode, hint: false, solved: false },
+        data: { ...t.nodes[s.id], icon: s.id, step: s.step, isStart: s.isStart, isEnd: s.isEnd, vertical: narrow, hint: false, solved: false },
       })),
-    [narrow, t.nodes, isDarkMode],
+    [narrow, t.nodes],
   );
 
   const [nodes, setNodes, onNodesChange] = useNodesState<StepNode>(buildNodes());
@@ -152,10 +150,10 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
   const has23 = edges.some((e) => e.source === 'ai' && e.target === 'handoff');
   const wrongCount = edges.filter((e) => !isCorrect(e)).length;
 
-  // Keep node visuals in sync with theme, hint and success state.
+  // Keep node visuals in sync with hint and success state.
   useEffect(() => {
-    setNodes((nds) => nds.map((n) => ({ ...n, data: { ...n.data, dark: isDarkMode, hint, solved } })));
-  }, [isDarkMode, hint, solved, setNodes]);
+    setNodes((nds) => nds.map((n) => ({ ...n, data: { ...n.data, hint, solved } })));
+  }, [hint, solved, setNodes]);
 
   // Play the WhatsApp preview once the flow is solved, then open the form.
   useEffect(() => {
@@ -178,7 +176,7 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
   const styledEdges = useMemo(
     () =>
       edges.map((e) => {
-        const color = solved ? '#22c55e' : isCorrect(e) ? '#f97316' : '#9ca3af';
+        const color = solved ? '#34d399' : isCorrect(e) ? '#ff4d4f' : '#6b6b6b';
         return {
           ...e,
           animated: solved || isCorrect(e),
@@ -209,13 +207,13 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
   const solve = () =>
     setEdges(SOLUTION.map(([s, tgt]) => ({ id: `e-${s}-${tgt}`, source: s, target: tgt })));
 
-  const panel = isDarkMode ? 'bg-gray-800/80 border-gray-700' : 'bg-white border-gray-200 shadow';
-  const muted = isDarkMode ? 'text-gray-400' : 'text-gray-500';
-  const button = `inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${isDarkMode ? 'border-gray-600 hover:bg-gray-700' : 'border-gray-300 hover:bg-gray-100'}`;
+  const panel = 'bg-surface border-line';
+  const muted = 'text-muted';
+  const button = 'inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent';
 
   const Check = ({ ok, label }: { ok: boolean; label: string }) => (
     <li className="flex items-start gap-2">
-      {ok ? <CheckCircle2 size={16} className="text-green-500 mt-0.5 shrink-0" aria-hidden /> : <Circle size={16} className={`${muted} mt-0.5 shrink-0`} aria-hidden />}
+      {ok ? <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden /> : <Circle size={16} className={`${muted} mt-0.5 shrink-0`} aria-hidden />}
       <span>{label}</span>
     </li>
   );
@@ -233,15 +231,15 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
           <RotateCcw size={16} aria-hidden /> {t.reset}
         </button>
         {solved && !modalOpen && (
-          <button type="button" onClick={() => setModalOpen(true)} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-red-500">
+          <button type="button" onClick={() => setModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover">
             {t.openForm}
           </button>
         )}
       </div>
-      {hint && <p className="mb-4 text-sm text-orange-400">{t.hintText}</p>}
+      {hint && <p className="mb-4 text-sm text-accent">{t.hintText}</p>}
 
       <div className="grid lg:grid-cols-[1fr_300px] gap-4">
-        <div ref={canvasRef} className={`h-[460px] sm:h-[420px] rounded-xl border overflow-hidden ${panel}`}>
+        <div ref={canvasRef} className={`h-[460px] overflow-hidden rounded-2xl border sm:h-[420px] ${panel}`}>
           <ReactFlow
             nodes={nodes}
             edges={styledEdges}
@@ -251,7 +249,7 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
             onEdgeClick={(_, edge) => setEdges((eds) => eds.filter((e) => e.id !== edge.id))}
             isValidConnection={isValidConnection}
             nodeTypes={nodeTypes}
-            colorMode={isDarkMode ? 'dark' : 'light'}
+            colorMode="dark"
             fitView
             fitViewOptions={{ padding: 0.15 }}
             minZoom={0.3}
@@ -259,44 +257,44 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
             zoomOnScroll={false}
             preventScrolling={false}
           >
-            <Background variant={BackgroundVariant.Dots} gap={18} size={1.5} />
+            <Background variant={BackgroundVariant.Dots} gap={18} size={1.5} color="#3a3a3a" bgColor="#1c1c1c" />
           </ReactFlow>
         </div>
 
         <div className="flex flex-col gap-4">
-          <div className={`p-4 rounded-xl border text-sm ${panel}`}>
-            <h3 className="font-semibold mb-3 text-orange-400">{t.review.title}</h3>
+          <div className={`rounded-2xl border p-5 text-sm ${panel}`}>
+            <h3 className="mb-3 font-semibold text-accent">{t.review.title}</h3>
             <ul className="space-y-2" aria-live="polite">
               <Check ok={has12} label={t.review.link12} />
               <Check ok={has23} label={t.review.link23} />
               {wrongCount > 0 && (
-                <li className="flex items-start gap-2 text-red-400">
+                <li className="flex items-start gap-2 text-accent">
                   <XCircle size={16} className="mt-0.5 shrink-0" aria-hidden />
                   <span>{t.review.wrong.replace('{n}', String(wrongCount))}</span>
                 </li>
               )}
-              {solved && <li className="font-semibold text-green-500">✓ {t.review.ready}</li>}
+              {solved && <li className="font-semibold text-emerald-400">✓ {t.review.ready}</li>}
             </ul>
           </div>
 
-          <div className={`flex-1 p-4 rounded-xl border text-sm ${panel}`}>
-            <h3 className="font-semibold mb-3 text-orange-400">{t.preview.title}</h3>
+          <div className={`flex-1 rounded-2xl border p-5 text-sm ${panel}`}>
+            <h3 className="mb-3 font-semibold text-accent">{t.preview.title}</h3>
             {previewStep === 0 ? (
               <p className={muted}>{t.preview.empty}</p>
             ) : (
               <div className="flex flex-col gap-2" aria-live="polite">
                 <p className="self-end max-w-[85%] px-3 py-2 rounded-lg rounded-br-none bg-green-600 text-white">{t.preview.customer}</p>
                 {previewStep >= 2 && (
-                  <span className="self-start text-xs px-2 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30">
+                  <span className="self-start rounded-full border border-accent/30 bg-accent/15 px-2 py-1 text-xs text-accent">
                     {t.preview.intent}
                   </span>
                 )}
                 {previewStep >= 3 && (
-                  <p className={`self-start max-w-[85%] px-3 py-2 rounded-lg rounded-bl-none ${isDarkMode ? 'bg-gray-700 text-gray-100' : 'bg-gray-100 text-gray-800'}`}>
+                  <p className="max-w-[85%] self-start rounded-lg rounded-bl-none bg-elevated px-3 py-2 text-heading">
                     {t.preview.reply}
                   </p>
                 )}
-                {previewStep >= 4 && <p className="self-center text-xs text-green-500 font-medium">— {t.preview.handoff} —</p>}
+                {previewStep >= 4 && <p className="self-center text-xs font-medium text-emerald-400">— {t.preview.handoff} —</p>}
               </div>
             )}
           </div>
@@ -304,22 +302,22 @@ const FlowPlayground: React.FC<FlowPlaygroundProps> = ({ locale, t, formT, isDar
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} aria-hidden />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="flow-modal-title"
-            className={`relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface text-ink shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 p-6 bg-gradient-to-r from-orange-500 to-red-500 text-white">
-              <h3 id="flow-modal-title" className="text-xl font-bold">{t.modalTitle}</h3>
+            <div className="flex items-start justify-between gap-4 bg-gradient-to-br from-accent to-[#c4508f] p-6 text-white">
+              <h3 id="flow-modal-title" className="text-xl font-bold text-white">{t.modalTitle}</h3>
               <button type="button" onClick={() => setModalOpen(false)} aria-label={t.close} className="p-1 rounded hover:bg-white/20">
                 <X size={20} aria-hidden />
               </button>
             </div>
             <div className="p-6">
-              <ContactForm locale={locale} t={formT} isDarkMode={isDarkMode} idPrefix="flow-contact" autoFocus showTitle={false} />
+              <ContactForm locale={locale} t={formT} idPrefix="flow-contact" autoFocus showTitle={false} />
             </div>
           </div>
         </div>

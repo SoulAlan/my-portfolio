@@ -1,15 +1,33 @@
-'use client';
-
-import React, { useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, Briefcase, ChevronDown, Code, Cpu, Github, Languages, Linkedin, Lock, Mail, MapPin, Moon, Server, Sun, Users, Zap } from 'lucide-react';
+import {
+  Bot,
+  Briefcase,
+  Building2,
+  CalendarCheck,
+  ChevronDown,
+  Code,
+  Cpu,
+  Download,
+  Github,
+  Languages,
+  Layers,
+  Linkedin,
+  Mail,
+  MapPin,
+  Server,
+  Smartphone,
+  Sparkles,
+  Users,
+} from 'lucide-react';
 import AIAcceleratedSection from '@/components/AIAcceleratedSection';
 import AutomationSection from '@/components/AutomationSection';
 import ContactSection from '@/components/ContactSection';
-import TimeZonePanel from '@/components/TimeZonePanel';
-import type { BadgeType, Dictionary, Project, skills as skillsData } from '@/content/dictionaries';
+import FlowDemoSection from '@/components/FlowDemoSection';
+import ProjectsSection from '@/components/ProjectsSection';
+import SectionTitle, { Tag } from '@/components/SectionTitle';
+import Typed from '@/components/Typed';
+import type { Dictionary, Project, skills as skillsData } from '@/content/dictionaries';
 import { site, type Locale } from '@/content/site';
 
 interface PortfolioProps {
@@ -19,358 +37,300 @@ interface PortfolioProps {
   skills: typeof skillsData;
 }
 
-// React Flow only runs in the browser and is not needed for the first paint.
-const FlowPlayground = dynamic(() => import('@/components/FlowPlayground'), {
-  ssr: false,
-  loading: () => <div className="h-[460px] sm:h-[420px] rounded-xl border border-gray-700/40 animate-pulse" />,
-});
+const areaIcons = [Code, Server, Users, Briefcase];
+const skillIcons = [Sparkles, Bot, Layers, Server, Smartphone, Cpu];
 
-const areaIcons = [
-  <Code key="code" className="text-orange-500" size={24} aria-hidden />,
-  <Server key="server" className="text-yellow-400" size={24} aria-hidden />,
-  <Users key="users" className="text-red-500" size={24} aria-hidden />,
-  <Briefcase key="briefcase" className="text-orange-400" size={24} aria-hidden />,
-];
+const container = 'mx-auto max-w-[1200px] px-5';
 
-const badgeStyles: Record<BadgeType, string> = {
-  accelerated: 'bg-gradient-to-r from-orange-500/20 to-red-500/20 text-orange-400 border border-orange-500/30',
-  enhanced: 'bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-400 border border-blue-500/30',
-  performance: 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 text-green-400 border border-green-500/30',
-};
+export default function Portfolio({ locale, t, projects, skills }: PortfolioProps) {
+  const cvUrl = site.cv[locale];
 
-const Portfolio: React.FC<PortfolioProps> = ({ locale, t, projects, skills }) => {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
-
-  // Flashlight effect: write CSS variables directly instead of re-rendering
-  // the whole page on every mouse move.
-  useEffect(() => {
-    let frame = 0;
-    const handleMouseMove = (e: MouseEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        glowRef.current?.style.setProperty('--x', `${e.clientX}px`);
-        glowRef.current?.style.setProperty('--y', `${e.clientY}px`);
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
-  const card = isDarkMode
-    ? 'bg-gray-800 hover:bg-gray-700 border border-orange-500/20 hover:border-orange-500/40'
-    : 'bg-white hover:bg-gray-50 border border-orange-500/30 hover:border-orange-500/60 shadow-lg hover:shadow-xl';
-  const muted = isDarkMode ? 'text-gray-400' : 'text-gray-500';
-  const body = isDarkMode ? 'text-gray-300' : 'text-gray-600';
-  const sectionTitle = 'text-4xl font-bold mb-12 text-center bg-gradient-to-r from-orange-500 to-yellow-400 bg-clip-text text-transparent';
+  const details = [
+    { icon: Briefcase, label: t.ui.details.experience, value: t.ui.details.experienceValue },
+    { icon: MapPin, label: t.ui.details.basedIn, value: t.hero.location },
+    { icon: Mail, label: t.ui.details.email, value: site.email, href: `mailto:${site.email}` },
+    { icon: CalendarCheck, label: t.ui.details.availability, value: t.hero.openToRemote },
+    { icon: Languages, label: t.ui.details.languages, value: t.ui.details.languagesValue },
+    { icon: Sparkles, label: t.ui.details.aiSince, value: t.ui.details.aiSinceValue },
+  ];
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${isDarkMode ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'} relative overflow-hidden`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-1/2 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-orange-500 focus:text-white">
-        {t.skipToContent}
-      </a>
+    <main id="main">
+      {/* Hero */}
+      <section id="hero" className="relative flex min-h-svh items-center justify-center overflow-hidden bg-deep px-5 pt-24 pb-20 text-white">
+        <div aria-hidden className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(255,77,79,0.18),transparent_70%)]" />
+          <div className="absolute -right-40 bottom-[-20%] h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(255,107,157,0.10),transparent_65%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,#000_30%,transparent_80%)]" />
+        </div>
 
-      <button
-        type="button"
-        onClick={() => setIsDarkMode(!isDarkMode)}
-        aria-label={t.themeToggle}
-        className={`floating-ui fixed top-6 right-6 z-50 p-3 rounded-full transition-all duration-300 hover:scale-110 ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700 text-yellow-400' : 'bg-white hover:bg-gray-100 text-gray-800 shadow-lg'}`}
-      >
-        {isDarkMode ? <Sun size={24} aria-hidden /> : <Moon size={24} aria-hidden />}
-      </button>
+        <div className="relative z-10 mx-auto max-w-3xl text-center" data-reveal>
+          <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-ink">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden />
+            {t.hero.openToRemote}
+            <span className="hidden sm:inline">· {t.hero.location}</span>
+          </p>
+          <h1 className="text-[34px] font-bold leading-tight text-white md:text-[56px]">
+            {t.ui.greeting} {site.name}
+          </h1>
+          <p className="mt-3 min-h-[2.2em] text-xl text-white/80 md:text-2xl">
+            {t.ui.iAm} <Typed items={t.ui.roles} />
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink/75">{t.hero.tagline}</p>
 
-      <Link
-        href={`/${otherLocale}`}
-        hrefLang={otherLocale}
-        aria-label={t.switchLanguage.aria}
-        className={`floating-ui fixed top-20 right-6 z-50 flex items-center gap-1.5 px-3 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700 text-blue-400' : 'bg-white hover:bg-gray-100 text-gray-800 shadow-lg'}`}
-      >
-        <Languages size={18} aria-hidden />
-        {otherLocale.toUpperCase()}
-      </Link>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover">
+              <Mail size={18} aria-hidden />
+              {t.contact.emailMe}
+            </a>
+            <a href="#projects" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
+              {t.projects.title}
+            </a>
+          </div>
 
-      <TimeZonePanel locale={locale} t={t.time} isDarkMode={isDarkMode} />
+          <div className="mt-8 flex justify-center gap-4">
+            {[
+              { href: site.linkedin, label: 'LinkedIn', Icon: Linkedin, external: true },
+              { href: site.github, label: 'GitHub', Icon: Github, external: true },
+              { href: `mailto:${site.email}`, label: t.ui.details.email, Icon: Mail, external: false },
+            ].map(({ href, label, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.08] text-ink transition-all hover:-translate-y-1 hover:bg-accent hover:text-white"
+              >
+                <Icon size={19} aria-hidden />
+              </a>
+            ))}
+          </div>
+        </div>
 
-      <div
-        ref={glowRef}
-        aria-hidden
-        className="fixed inset-0 pointer-events-none z-10"
-        style={{
-          background: `radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), ${isDarkMode ? 'rgba(255, 107, 53, 0.15)' : 'rgba(255, 107, 53, 0.08)'}, transparent 60%)`,
-        }}
-      />
+        <a href="#about" aria-label={t.ui.nav.about} className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 animate-bounce text-white/40 hover:text-accent">
+          <ChevronDown size={28} aria-hidden />
+        </a>
+      </section>
 
-      <main id="main">
-        {/* Hero */}
-        <section className="relative min-h-screen flex items-center justify-center px-4 pt-24 md:pt-0">
-          <div className="max-w-5xl mx-auto w-full z-20">
-            <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-              <div className="flex-shrink-0 flex flex-col items-center gap-4">
-                <div className="relative">
-                  <div className="w-44 h-44 md:w-56 md:h-56 rounded-2xl overflow-hidden border-2 border-orange-500/40 shadow-2xl shadow-orange-500/20">
+      {/* About */}
+      <section id="about" className="relative overflow-hidden py-24">
+        <div aria-hidden className="pointer-events-none absolute -top-1/3 -right-[15%] h-[800px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(255,77,79,0.15)_0%,transparent_70%)]" />
+        <div className={`${container} relative`}>
+          <SectionTitle subtitle={t.ui.aboutTag} title={t.about.title} />
+
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Profile card */}
+            <div className="lg:col-span-4" data-reveal="zoom">
+              <div className="rounded-3xl bg-surface p-8 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:p-10 lg:sticky lg:top-24">
+                <div className="border-b border-line pb-8 text-center">
+                  <div className="relative mx-auto mb-6 h-36 w-36 rounded-full bg-gradient-to-br from-accent to-blush p-1.5">
                     <Image
                       src={site.profileImage}
                       alt={t.hero.photoAlt}
-                      width={448}
-                      height={448}
+                      width={288}
+                      height={288}
                       preload
-                      sizes="(min-width: 768px) 224px, 176px"
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      sizes="144px"
+                      className="h-full w-full rounded-full border-4 border-surface object-cover"
                     />
+                    <span className="absolute right-2 bottom-2 h-6 w-6 animate-pulse rounded-full border-4 border-surface bg-emerald-500" aria-hidden />
                   </div>
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/50 text-green-500 text-xs font-semibold whitespace-nowrap">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" aria-hidden />
-                    {t.hero.openToRemote}
-                  </span>
+                  <h3 className="mb-2 text-2xl font-bold">{site.name}</h3>
+                  <p className="text-[15px] font-medium text-accent">{site.jobTitle}</p>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-3 text-center w-full max-w-xs">
+                <div className="grid grid-cols-3 gap-4 border-b border-line py-8 text-center">
                   {t.hero.stats.map((stat) => (
-                    <div key={stat.label} className={`p-2 rounded-xl ${isDarkMode ? 'bg-gray-800/80 border border-gray-700' : 'bg-white border border-gray-200 shadow-sm'}`}>
-                      <p className="text-xl font-bold text-orange-400">{stat.value}</p>
-                      <p className={`text-xs leading-tight mt-0.5 ${muted}`}>{stat.label}</p>
+                    <div key={stat.label}>
+                      <p className="mb-1 font-heading text-[26px] font-bold text-accent">{stat.value}</p>
+                      <p className="text-xs uppercase tracking-wide text-ink/70">{stat.label}</p>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              <div className="flex-1 text-center md:text-left">
-                <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4 ${isDarkMode ? 'bg-gray-800 border border-gray-700 text-gray-400' : 'bg-white border border-gray-200 text-gray-500 shadow-sm'}`}>
-                  <MapPin size={12} className="text-orange-400" aria-hidden />
-                  {t.hero.location}
-                </div>
-
-                <h1 className="text-5xl md:text-7xl font-bold mb-3 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent leading-tight">
-                  {site.name}
-                </h1>
-                <p className={`text-lg md:text-xl mb-2 font-semibold leading-snug ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                  {site.jobTitle}
-                </p>
-                <p className={`text-base mb-4 leading-relaxed ${body}`}>{t.hero.tagline}</p>
-                <p className={`text-sm mb-6 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{t.hero.subtitle}</p>
-
-                <ul className="flex flex-wrap gap-2 mb-6 justify-center md:justify-start">
-                  {['Node.js', 'TypeScript', 'React', 'Next.js', 'PostgreSQL', 'AWS', 'Claude Code'].map((tech) => (
-                    <li key={tech} className={`px-3 py-1 rounded-full text-xs font-medium border ${isDarkMode ? 'bg-gray-800 border-gray-700 text-gray-300' : 'bg-gray-50 border-gray-200 text-gray-600'}`}>
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-                  <a href="#contact" className="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 text-white font-medium">
+                <div className="flex flex-col gap-3 border-b border-line py-8">
+                  <a href="#contact" className="flex items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-[15px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lg">
                     <Mail size={18} aria-hidden />
-                    {t.contact.emailMe}
+                    {t.ui.hireMe}
                   </a>
-                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700 border border-gray-700' : 'bg-white hover:bg-gray-50 border border-gray-200 shadow-md'}`}>
-                    <Linkedin size={18} aria-hidden />
-                    LinkedIn
-                  </a>
-                  <a href={site.github} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700 border border-gray-700' : 'bg-white hover:bg-gray-50 border border-gray-200 shadow-md'}`}>
-                    <Github size={18} aria-hidden />
-                    GitHub
+                  {cvUrl ? (
+                    <a href={cvUrl} download className="flex items-center justify-center gap-2.5 rounded-xl bg-accent/10 px-6 py-3.5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent/15">
+                      <Download size={18} aria-hidden />
+                      {t.contact.downloadCv}
+                    </a>
+                  ) : (
+                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2.5 rounded-xl bg-accent/10 px-6 py-3.5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent/15">
+                      <Linkedin size={18} aria-hidden />
+                      {t.contact.linkedin}
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex justify-center gap-3 pt-8">
+                  {[
+                    { href: site.linkedin, label: 'LinkedIn', Icon: Linkedin },
+                    { href: site.github, label: 'GitHub', Icon: Github },
+                  ].map(({ href, label, Icon }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.06] text-ink transition-all hover:-translate-y-1 hover:bg-accent hover:text-white">
+                      <Icon size={18} aria-hidden />
+                    </a>
+                  ))}
+                  <a href={`mailto:${site.email}`} aria-label={t.ui.details.email} className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.06] text-ink transition-all hover:-translate-y-1 hover:bg-accent hover:text-white">
+                    <Mail size={18} aria-hidden />
                   </a>
                 </div>
               </div>
             </div>
 
-            <div className="mt-16 flex justify-center animate-bounce" aria-hidden>
-              <ChevronDown size={28} className={isDarkMode ? 'text-gray-500' : 'text-gray-400'} />
-            </div>
-          </div>
-        </section>
-
-        {/* About */}
-        <section className="py-20 px-4 relative z-20">
-          <div className="max-w-4xl mx-auto">
-            <h2 className={sectionTitle}>{t.about.title}</h2>
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="space-y-6">
-                {t.about.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 20)} className={`text-lg leading-relaxed ${body}`}>{paragraph}</p>
-                ))}
+            {/* Bio */}
+            <div className="lg:col-span-8">
+              <div className="mb-12" data-reveal>
+                <Tag>{t.about.title}</Tag>
+                <h3 className="mb-6 text-[28px] font-bold leading-tight md:text-4xl">{t.ui.aboutHeading}</h3>
+                <div className="space-y-4">
+                  {t.about.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)} className="leading-[1.8]">{paragraph}</p>
+                  ))}
+                </div>
               </div>
-              <ul className="space-y-6">
-                {t.about.areas.map((area, i) => (
-                  <li key={area} className="flex items-center gap-4">
-                    {areaIcons[i]}
-                    <span className="text-lg">{area}</span>
+
+              <ul className="mb-12 grid gap-5 sm:grid-cols-2">
+                {details.map(({ icon: Icon, label, value, href }, i) => (
+                  <li
+                    key={label}
+                    data-reveal
+                    style={{ '--reveal-delay': `${(i % 2) * 80}ms` } as CSSProperties}
+                    className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent"
+                  >
+                    <Icon size={26} className="shrink-0 text-accent" aria-hidden />
+                    <div className="min-w-0">
+                      <span className="mb-1 block text-xs uppercase tracking-wide text-ink/60">{label}</span>
+                      {href ? (
+                        <a href={href} className="block truncate font-semibold text-heading hover:text-accent">{value}</a>
+                      ) : (
+                        <strong className="block font-semibold text-heading">{value}</strong>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </section>
 
-        <AIAcceleratedSection isDarkMode={isDarkMode} language={locale} />
-
-        <AutomationSection locale={locale} t={t.automation} isDarkMode={isDarkMode} />
-
-        {/* Interactive flow builder: connect 1 → 2 → 3 to open the contact form */}
-        <section id="flow-demo" className={`py-20 px-4 relative z-20 ${isDarkMode ? 'bg-gray-800/50' : 'bg-gray-100/50'}`}>
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <span className="inline-block px-4 py-2 rounded-full bg-green-500/15 border border-green-500/40 text-green-500 text-sm font-medium mb-6">
-                {t.flowGame.eyebrow}
-              </span>
-              <h2 className={sectionTitle.replace('mb-12', 'mb-4')}>{t.flowGame.title}</h2>
-              <p className={`text-lg max-w-3xl mx-auto leading-relaxed mb-3 ${body}`}>{t.flowGame.intro}</p>
-              <p className={`text-sm max-w-3xl mx-auto ${muted}`}>{t.flowGame.howTo}</p>
-            </div>
-            <FlowPlayground locale={locale} t={t.flowGame} formT={t.contact.form} isDarkMode={isDarkMode} />
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section className={`py-20 px-4 relative z-20 ${isDarkMode ? 'bg-gray-800/50' : 'bg-gray-100/50'}`}>
-          <div className="max-w-6xl mx-auto">
-            <h2 className={sectionTitle}>{t.skillsTitle}</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {skills.map((group) => {
-                const isAI = 'isAI' in group && group.isAI;
-                return (
-                  <div
-                    key={group.category}
-                    className={`p-6 rounded-lg hover:scale-105 transition-all duration-300 ${isAI
-                      ? isDarkMode
-                        ? 'bg-gradient-to-br from-gray-800 to-gray-800/50 border-2 border-orange-500/40 hover:border-orange-500/60 ring-2 ring-orange-500/10'
-                        : 'bg-gradient-to-br from-orange-50 to-white border-2 border-orange-500/50 hover:border-orange-500/70 shadow-lg hover:shadow-xl'
-                      : card}`}
-                  >
-                    <div className="flex items-center gap-2 mb-4">
-                      {isAI && <Zap size={20} className="text-orange-500" aria-hidden />}
-                      <h3 className={`text-xl font-semibold ${isAI ? 'text-orange-500' : 'text-orange-400'}`}>{group.category}</h3>
-                    </div>
-                    <ul className="space-y-2">
-                      {group.items.map((skill) => (
-                        <li key={skill} className={body}>{skill}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section className="py-20 px-4 relative z-20">
-          <div className="max-w-4xl mx-auto">
-            <h2 className={sectionTitle}>{t.experience.title}</h2>
-            <div className="space-y-8">
-              {t.experience.items.map((exp) => (
-                <article key={exp.period} className={`p-8 rounded-lg border transition-all duration-300 ${isDarkMode ? 'bg-gray-800/30 border-gray-700 hover:border-orange-500' : 'bg-white border-gray-200 hover:border-orange-500 shadow-lg hover:shadow-xl'}`}>
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4 gap-1">
-                    <div>
-                      <h3 className="text-xl font-semibold text-orange-400">{exp.title}</h3>
-                      <p className={`text-sm font-medium mt-0.5 ${muted}`}>{exp.company}</p>
-                    </div>
-                    <span className={`text-sm shrink-0 mt-1 ${muted}`}>{exp.period}</span>
-                  </div>
-                  <p className={`mb-4 leading-relaxed ${body}`}>{exp.description}</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {exp.highlights.map((highlight) => (
-                      <li key={highlight} className={`bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 px-3 py-1 rounded-full text-sm ${isDarkMode ? 'text-orange-300' : 'text-orange-700'}`}>
-                        {highlight}
+              <div data-reveal>
+                <Tag>{t.ui.focusTag}</Tag>
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {t.about.areas.map((area, i) => {
+                    const Icon = areaIcons[i] ?? Code;
+                    return (
+                      <li key={area} className="flex items-center gap-4">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                          <Icon size={20} aria-hidden />
+                        </span>
+                        <span className="font-semibold text-heading">{area}</span>
                       </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Projects — each card links to its case study */}
-        <section id="projects" className={`py-20 px-4 relative z-20 ${isDarkMode ? 'bg-gray-800/50' : 'bg-gray-100/50'}`}>
-          <div className="max-w-6xl mx-auto">
-            <h2 className={sectionTitle}>{t.projects.title}</h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              {projects.map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/${locale}/projects/${project.slug}`}
-                  className={`flex flex-col p-6 rounded-lg transition-all duration-300 group hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500 ${project.flagship
-                    ? isDarkMode
-                      ? 'bg-gray-800 border border-orange-500/50 hover:border-orange-500 shadow-lg shadow-orange-500/10'
-                      : 'bg-white border border-orange-500/60 hover:border-orange-500 shadow-lg shadow-orange-500/10 hover:shadow-xl'
-                    : card}`}
-                >
-                  {project.images?.[0] && (
-                    <div className="w-full h-44 rounded-lg overflow-hidden mb-4 border border-orange-500/20">
-                      <Image
-                        src={project.images[0].src}
-                        alt={project.images[0].alt[locale]}
-                        width={project.images[0].width}
-                        height={project.images[0].height}
-                        sizes="(min-width: 768px) 560px, 100vw"
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
+      <AIAcceleratedSection language={locale} tag={t.ui.aiTag} />
 
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    {project.flagship && (
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                        {t.projects.flagship}
-                      </span>
-                    )}
-                    {project.badge && (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${badgeStyles[project.badge]}`}>
-                        {project.badge === 'enhanced' ? <Cpu size={12} aria-hidden /> : <Zap size={12} aria-hidden />}
-                        {t.projects.badges[project.badge]}
-                      </span>
-                    )}
-                    {project.url && !project.urlRequiresLogin && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/15 border border-green-500/40 text-green-500">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-400" aria-hidden />
-                        {t.projects.live}
-                      </span>
-                    )}
-                    {project.isPrivate && (
-                      <span className={`inline-flex items-center gap-1 text-xs ${muted}`}>
-                        <Lock size={12} aria-hidden />
-                        {t.projects.privateProject}
-                      </span>
-                    )}
-                  </div>
+      <AutomationSection locale={locale} t={t.automation} cta={t.ui.automationCta} />
 
-                  <h3 className="text-xl font-semibold mb-2 text-orange-400 group-hover:text-orange-300">{project.title}</h3>
-                  {project.metric && (
-                    <p className={`text-sm font-medium mb-3 ${isDarkMode ? 'text-green-400' : 'text-green-700'}`}>&#8599; {project.metric}</p>
-                  )}
-                  <p className={`mb-4 leading-relaxed text-sm ${body}`}>{project.summary}</p>
-                  <ul className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <li key={tech} className={`bg-gradient-to-r from-red-500/20 to-orange-500/20 border border-red-500/30 px-3 py-1 rounded-full text-xs ${isDarkMode ? 'text-red-300' : 'text-red-700'}`}>
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-orange-500 group-hover:gap-2.5 transition-all">
-                    {t.projects.readCaseStudy}
-                    <ArrowRight size={16} aria-hidden />
-                  </span>
-                </Link>
-              ))}
+      <FlowDemoSection locale={locale} t={t.flowGame} formT={t.contact.form} />
+
+      {/* Resume: experience cards + skills timeline */}
+      <section id="resume" className="py-24">
+        <div className={container}>
+          <SectionTitle subtitle={t.ui.resumeTag} title={t.experience.title}>
+            <p>{t.ui.resumeIntro}</p>
+          </SectionTitle>
+
+          <div className="grid gap-14 lg:grid-cols-2">
+            <div>
+              <header className="mb-10" data-reveal>
+                <span className="mb-4 inline-block rounded-full bg-gradient-to-br from-accent to-[#d64563] px-5 py-2 text-sm font-semibold uppercase tracking-widest text-white">
+                  {t.ui.experienceBadge}
+                </span>
+                <h3 className="text-3xl font-bold tracking-tight md:text-[2.2rem]">{t.ui.experienceHeading}</h3>
+              </header>
+
+              <div className="flex flex-col gap-6">
+                {t.experience.items.map((exp, i) => {
+                  const current = i === 0;
+                  return (
+                    <article
+                      key={exp.period}
+                      data-reveal="zoom"
+                      className={`group relative overflow-hidden rounded-2xl border-2 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/25 hover:shadow-[0_15px_45px_rgba(0,0,0,0.35)] ${current ? 'border-accent/30 bg-gradient-to-br from-surface to-accent/[0.06]' : 'border-white/5 bg-surface'}`}
+                    >
+                      <span aria-hidden className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-accent to-transparent transition-transform duration-300 ${current ? 'translate-x-0' : '-translate-x-full group-hover:translate-x-0'}`} />
+                      <div className="mb-5 flex items-center justify-between">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-[#d64563] text-white">
+                          {current ? <Sparkles size={20} aria-hidden /> : <Building2 size={20} aria-hidden />}
+                        </span>
+                        {current && (
+                          <span className="rounded-full bg-accent/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent">{t.ui.current}</span>
+                        )}
+                      </div>
+                      <h4 className="mb-1.5 text-[1.35rem] font-semibold tracking-tight">{exp.title}</h4>
+                      <p className="mb-2 font-medium text-ink/75">{exp.company}</p>
+                      <span className="mb-4 inline-block rounded-xl bg-accent/10 px-3 py-0.5 text-sm font-semibold text-accent">{exp.period}</span>
+                      <p className="mb-5 text-[15px] leading-relaxed text-ink/70">{exp.description}</p>
+                      <ul className="flex flex-wrap gap-2">
+                        {exp.highlights.map((h) => (
+                          <li key={h} className="rounded-2xl border border-accent/15 bg-accent/[0.08] px-3 py-1 text-xs font-medium text-accent">{h}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <header className="mb-10" data-reveal>
+                <span className="mb-4 inline-block rounded-full bg-gradient-to-br from-accent to-[#d64563] px-5 py-2 text-sm font-semibold uppercase tracking-widest text-white">
+                  {t.ui.skillsBadge}
+                </span>
+                <h3 className="text-3xl font-bold tracking-tight md:text-[2.2rem]">{t.ui.skillsHeading}</h3>
+              </header>
+
+              <ol className="relative pl-12 before:absolute before:top-0 before:bottom-0 before:left-[22px] before:w-0.5 before:bg-gradient-to-b before:from-accent before:to-accent/30">
+                {skills.map((group, i) => {
+                  const Icon = skillIcons[i] ?? Code;
+                  const isAI = 'isAI' in group && group.isAI;
+                  return (
+                    <li key={group.category} className="relative mb-10 last:mb-0" data-reveal>
+                      <span className="absolute top-0 -left-12 flex h-[46px] w-[46px] items-center justify-center rounded-full border-4 border-bg bg-gradient-to-br from-accent to-[#d64563] text-white shadow-[0_0_0_3px_rgba(255,77,79,0.2)]">
+                        <Icon size={18} aria-hidden />
+                      </span>
+                      <div className="rounded-xl border border-white/5 bg-surface p-6 transition-all duration-300 hover:translate-x-1 hover:border-accent/25">
+                        <div className="mb-3 flex items-center justify-between gap-3">
+                          <h4 className="text-xl font-semibold tracking-tight">{group.category}</h4>
+                          {isAI && <span className="rounded-full bg-accent/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent">AI</span>}
+                        </div>
+                        <ul className="flex flex-wrap gap-2">
+                          {group.items.map((skill) => (
+                            <li key={skill} className="rounded-lg border border-line bg-bg/60 px-2.5 py-1 text-sm text-ink/85">{skill}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <ContactSection locale={locale} t={t.contact} openToRemote={t.hero.openToRemote} isDarkMode={isDarkMode} />
-      </main>
+      <ProjectsSection locale={locale} t={t} projects={projects} />
 
-      <footer className={`py-8 px-4 border-t relative z-20 ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-gray-50 border-gray-200'}`}>
-        <p className={`max-w-4xl mx-auto text-center ${muted}`}>
-          © {new Date().getFullYear()} {site.name}. {t.footer}
-        </p>
-      </footer>
-    </div>
+      <ContactSection locale={locale} t={t.contact} ui={t.ui} time={t.time} openToRemote={t.hero.openToRemote} location={t.hero.location} />
+    </main>
   );
-};
-
-export default Portfolio;
+}

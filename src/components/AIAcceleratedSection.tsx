@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import type { Locale } from '@/content/site';
-import { Zap, Clock, Target, ChevronDown, ChevronUp, Cpu, GitBranch, Shield, Rocket } from 'lucide-react';
+import { Zap, Clock, Target, ChevronDown, Cpu, GitBranch, Shield, Rocket, Check } from 'lucide-react';
+import SectionTitle from '@/components/SectionTitle';
 
 interface AIAcceleratedSectionProps {
-  isDarkMode: boolean;
   language: Locale;
+  tag: string;
 }
 
 const content = {
@@ -96,218 +97,126 @@ const content = {
   }
 };
 
-const AIAcceleratedSection: React.FC<AIAcceleratedSectionProps> = ({ isDarkMode, language }) => {
+const processIcons = { design: Target, generate: Cpu, integrate: GitBranch, harden: Shield, deploy: Rocket } as const;
+
+const AIAcceleratedSection: React.FC<AIAcceleratedSectionProps> = ({ language, tag }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const t = content[language];
-
-  const getProcessIcon = (iconName: string) => {
-    const iconProps = { size: 20, className: "text-orange-400" };
-    switch (iconName) {
-      case 'design': return <Target {...iconProps} />;
-      case 'generate': return <Cpu {...iconProps} />;
-      case 'integrate': return <GitBranch {...iconProps} />;
-      case 'harden': return <Shield {...iconProps} />;
-      case 'deploy': return <Rocket {...iconProps} />;
-      default: return <Zap {...iconProps} />;
-    }
-  };
+  const stats = [
+    { ...t.stats.velocity, Icon: Zap },
+    { ...t.stats.experience, Icon: Clock },
+    { ...t.stats.reduction, Icon: Target },
+  ];
 
   return (
-    <section className={`py-20 px-4 relative z-20 ${isDarkMode ? 'bg-gradient-to-b from-gray-900 via-gray-800/50 to-gray-900' : 'bg-gradient-to-b from-gray-50 via-white to-gray-50'}`}>
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 mb-6">
-            <Zap size={18} className="text-orange-400" />
-            <span className="text-orange-400 font-medium text-sm">{t.sectionTitle}</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-orange-500 via-red-500 to-yellow-400 bg-clip-text text-transparent">
-            {t.headline}
-          </h2>
-          <p className={`text-lg md:text-xl max-w-3xl mx-auto leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-            {t.description}
-          </p>
-        </div>
+    <section id="ai" className="relative bg-deep py-24">
+      <div className="mx-auto max-w-[1200px] px-5">
+        <SectionTitle subtitle={t.sectionTitle} title={t.headline}>
+          <p>{t.description}</p>
+        </SectionTitle>
 
-        {/* Stats Cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {/* Velocity Card */}
-          <div className={`relative p-6 rounded-xl transition-all duration-300 hover:scale-105 group overflow-hidden ${
-            isDarkMode
-              ? 'bg-gray-800/80 border border-orange-500/20 hover:border-orange-500/50'
-              : 'bg-white border border-orange-500/30 hover:border-orange-500/60 shadow-lg hover:shadow-xl'
-          }`}>
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-orange-500/10 to-transparent rounded-bl-full" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-gradient-to-r from-orange-500 to-red-500">
-                  <Zap size={24} className="text-white" />
-                </div>
-                <span className="text-4xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
-                  {t.stats.velocity.value}
-                </span>
-              </div>
-              <h3 className={`text-lg font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                {t.stats.velocity.label}
-              </h3>
-              <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                {t.stats.velocity.sublabel}
-              </p>
-            </div>
-          </div>
+        <ul className="mb-10 grid gap-6 md:grid-cols-3">
+          {stats.map(({ value, label, sublabel, Icon }, i) => (
+            <li
+              key={label}
+              data-reveal="zoom"
+              style={{ '--reveal-delay': `${i * 100}ms` } as React.CSSProperties}
+              className="group relative overflow-hidden rounded-2xl border-2 border-line bg-surface px-6 py-9 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_15px_35px_rgba(0,0,0,0.3)]"
+            >
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-accent to-accent/40 transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="mx-auto mb-5 flex h-[70px] w-[70px] items-center justify-center rounded-xl bg-accent/10 text-accent transition-all duration-300 group-hover:rotate-[5deg] group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
+                <Icon size={30} aria-hidden />
+              </span>
+              <p className="mb-2 font-heading text-5xl font-bold text-heading">{value}</p>
+              <h3 className="mb-1 text-lg font-bold">{label}</h3>
+              <p className="text-sm text-ink/70">{sublabel}</p>
+            </li>
+          ))}
+        </ul>
 
-          {/* Experience Card */}
-          <div className={`relative p-6 rounded-xl transition-all duration-300 hover:scale-105 group overflow-hidden ${
-            isDarkMode
-              ? 'bg-gray-800/80 border border-yellow-500/20 hover:border-yellow-500/50'
-              : 'bg-white border border-yellow-500/30 hover:border-yellow-500/60 shadow-lg hover:shadow-xl'
-          }`}>
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-yellow-500/10 to-transparent rounded-bl-full" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500">
-                  <Clock size={24} className="text-white" />
-                </div>
-                <span className="text-4xl font-bold bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent">
-                  {t.stats.experience.value}
-                </span>
-              </div>
-              <h3 className={`text-lg font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                {t.stats.experience.label}
-              </h3>
-              <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                {t.stats.experience.sublabel}
-              </p>
-            </div>
-          </div>
-
-          {/* Reduction Card */}
-          <div className={`relative p-6 rounded-xl transition-all duration-300 hover:scale-105 group overflow-hidden ${
-            isDarkMode
-              ? 'bg-gray-800/80 border border-red-500/20 hover:border-red-500/50'
-              : 'bg-white border border-red-500/30 hover:border-red-500/60 shadow-lg hover:shadow-xl'
-          }`}>
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-red-500/10 to-transparent rounded-bl-full" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-gradient-to-r from-red-500 to-orange-500">
-                  <Target size={24} className="text-white" />
-                </div>
-                <span className="text-4xl font-bold bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-                  {t.stats.reduction.value}
-                </span>
-              </div>
-              <h3 className={`text-lg font-semibold mb-1 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                {t.stats.reduction.label}
-              </h3>
-              <p className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                {t.stats.reduction.sublabel}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Expandable "How I Work with AI" Section */}
-        <div className={`rounded-xl overflow-hidden transition-all duration-500 ${
-          isDarkMode
-            ? 'bg-gray-800/50 border border-gray-700'
-            : 'bg-white border border-gray-200 shadow-lg'
-        }`}>
-          {/* Toggle Button */}
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface" data-reveal>
           <button
+            type="button"
             onClick={() => setIsExpanded(!isExpanded)}
             aria-expanded={isExpanded}
-            className={`w-full p-6 flex items-center justify-between transition-all duration-300 ${
-              isDarkMode
-                ? 'hover:bg-gray-700/50'
-                : 'hover:bg-gray-50'
-            }`}
+            aria-controls="ai-how"
+            className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-white/[0.03]"
           >
-            <div className="flex items-center gap-3">
-              <Cpu size={24} className="text-orange-500" />
-              <span className={`text-lg font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                {t.howIWork.title}
+            <span className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <Cpu size={22} aria-hidden />
               </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                {isExpanded ? t.expandButton.hide : t.expandButton.show}
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[2px] text-accent">{tag}</span>
+                <span className="font-heading text-lg font-bold text-heading">{t.howIWork.title}</span>
               </span>
-              {isExpanded ? (
-                <ChevronUp size={20} className="text-orange-500" />
-              ) : (
-                <ChevronDown size={20} className="text-orange-500" />
-              )}
-            </div>
+            </span>
+            <span className="flex items-center gap-2 text-sm text-ink/70">
+              <span className="hidden sm:inline">{isExpanded ? t.expandButton.hide : t.expandButton.show}</span>
+              <ChevronDown size={20} className={`text-accent transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden />
+            </span>
           </button>
 
-          {/* Expandable Content */}
-          <div className={`transition-all duration-500 ease-in-out overflow-hidden ${
-            isExpanded ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
-          }`}>
-            <div className={`p-6 pt-0 grid md:grid-cols-3 gap-8 ${isDarkMode ? 'border-t border-gray-700' : 'border-t border-gray-200'}`}>
+          <div
+            id="ai-how"
+            className={`grid transition-all duration-500 ease-in-out ${isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+          >
+            <div className="overflow-hidden">
+              <div className="grid gap-10 border-t border-line p-6 md:grid-cols-3 md:p-8">
+                <div>
+                  <h4 className="mb-5 flex items-center gap-2 font-semibold text-accent">
+                    <Cpu size={18} aria-hidden />
+                    {t.howIWork.tools.title}
+                  </h4>
+                  <ul className="space-y-3">
+                    {t.howIWork.tools.items.map((tool) => (
+                      <li key={tool.name} className="rounded-xl border border-line bg-bg/60 p-4">
+                        <span className="block font-semibold text-heading">{tool.name}</span>
+                        <span className="text-sm text-ink/70">{tool.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              {/* AI Tools */}
-              <div>
-                <h4 className="text-orange-400 font-semibold mb-4 flex items-center gap-2">
-                  <Cpu size={18} />
-                  {t.howIWork.tools.title}
-                </h4>
-                <ul className="space-y-3">
-                  {t.howIWork.tools.items.map((tool, index) => (
-                    <li key={index} className={`p-3 rounded-lg ${isDarkMode ? 'bg-gray-700/50' : 'bg-gray-50'}`}>
-                      <span className={`font-medium block ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                        {tool.name}
-                      </span>
-                      <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                        {tool.desc}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div>
+                  <h4 className="mb-5 flex items-center gap-2 font-semibold text-accent">
+                    <GitBranch size={18} aria-hidden />
+                    {t.howIWork.process.title}
+                  </h4>
+                  <ol className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-[17px] before:w-px before:bg-accent/30">
+                    {t.howIWork.process.steps.map((step) => {
+                      const Icon = processIcons[step.icon as keyof typeof processIcons] ?? Zap;
+                      return (
+                        <li key={step.title} className="relative flex items-start gap-4">
+                          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-surface bg-gradient-to-br from-accent to-[#d64563] text-white">
+                            <Icon size={16} aria-hidden />
+                          </span>
+                          <span>
+                            <span className="block font-semibold text-heading">{step.title}</span>
+                            <span className="text-sm text-ink/70">{step.desc}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
 
-              {/* Process */}
-              <div>
-                <h4 className="text-orange-400 font-semibold mb-4 flex items-center gap-2">
-                  <GitBranch size={18} />
-                  {t.howIWork.process.title}
-                </h4>
-                <ol className="space-y-3">
-                  {t.howIWork.process.steps.map((step, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
-                        isDarkMode ? 'bg-gray-700' : 'bg-gray-100'
-                      }`}>
-                        {getProcessIcon(step.icon)}
-                      </div>
-                      <div>
-                        <span className={`font-medium block ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                          {step.title}
+                <div>
+                  <h4 className="mb-5 flex items-center gap-2 font-semibold text-accent">
+                    <Rocket size={18} aria-hidden />
+                    {t.howIWork.benefits.title}
+                  </h4>
+                  <ul className="space-y-4">
+                    {t.howIWork.benefits.items.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                          <Check size={13} aria-hidden />
                         </span>
-                        <span className={`text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                          {step.desc}
-                        </span>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              {/* Benefits */}
-              <div>
-                <h4 className="text-orange-400 font-semibold mb-4 flex items-center gap-2">
-                  <Rocket size={18} />
-                  {t.howIWork.benefits.title}
-                </h4>
-                <ul className="space-y-3">
-                  {t.howIWork.benefits.items.map((benefit, index) => (
-                    <li key={index} className={`flex items-start gap-2 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                      <span className="text-orange-500 mt-1">&#10003;</span>
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

@@ -1,19 +1,36 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Calendar, Check, Copy, Download, ExternalLink, Github, Linkedin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { Calendar, Check, Copy, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
+import LocalTime from '@/components/LocalTime';
+import SectionTitle from '@/components/SectionTitle';
 import type { Dictionary } from '@/content/dictionaries';
 import { site, type Locale } from '@/content/site';
 
 interface ContactSectionProps {
   locale: Locale;
   t: Dictionary['contact'];
+  ui: Dictionary['ui'];
+  time: Dictionary['time'];
   openToRemote: string;
-  isDarkMode: boolean;
+  location: string;
 }
 
-const ContactSection: React.FC<ContactSectionProps> = ({ locale, t, openToRemote, isDarkMode }) => {
+function InfoItem({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-5 rounded-2xl border border-line bg-surface p-6" data-reveal>
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <h3 className="mb-1 text-lg font-bold">{title}</h3>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function ContactSection({ locale, t, ui, time, openToRemote, location }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const cvUrl = site.cv[locale];
 
@@ -23,69 +40,64 @@ const ContactSection: React.FC<ContactSectionProps> = ({ locale, t, openToRemote
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const secondaryButton = `flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 ${isDarkMode
-    ? 'bg-gray-800 hover:bg-gray-700 border border-orange-500/20 hover:border-orange-500/40'
-    : 'bg-white hover:bg-gray-50 border border-orange-500/30 hover:border-orange-500/60 shadow-lg'}`;
+  const pill = 'inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent';
 
   return (
-    <section id="contact" className="py-20 px-4 relative z-20 scroll-mt-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/15 border border-green-500/40 text-green-500 text-sm font-medium mb-6">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden />
+    <section id="contact" className="py-24">
+      <div className="mx-auto max-w-[1200px] px-5">
+        <SectionTitle subtitle={ui.contactTag} title={t.title}>
+          <p>{t.text}</p>
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-400">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden />
             {openToRemote}
-          </div>
-          <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-orange-500 to-yellow-400 bg-clip-text text-transparent">{t.title}</h2>
-          <p className={`text-xl mb-8 max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>{t.text}</p>
+          </p>
+        </SectionTitle>
 
-          {/* Email shown as text so recruiters can copy it without leaving the page */}
-          <div className={`inline-flex flex-wrap items-center justify-center gap-3 px-5 py-3 rounded-xl mb-8 ${isDarkMode ? 'bg-gray-800 border border-gray-700' : 'bg-white border border-gray-200 shadow'}`}>
-            <Mail size={18} className="text-orange-500" aria-hidden />
-            <a href={`mailto:${site.email}`} className="font-mono text-base hover:text-orange-400 underline-offset-4 hover:underline">
-              {site.email}
-            </a>
-            <button
-              type="button"
-              onClick={copyEmail}
-              className={`inline-flex items-center gap-1.5 text-sm px-3 py-1 rounded-full ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-100 hover:bg-gray-200'}`}
-            >
-              {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
-              <span aria-live="polite">{copied ? t.copied : t.copy}</span>
-            </button>
-          </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            <InfoItem icon={<Mail size={24} aria-hidden />} title={ui.details.email}>
+              {/* Shown as text so recruiters can copy it without leaving the page */}
+              <a href={`mailto:${site.email}`} className="block break-all font-mono text-[15px] text-ink hover:text-accent">{site.email}</a>
+              <button type="button" onClick={copyEmail} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-accent hover:text-white">
+                {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
+                <span aria-live="polite">{copied ? t.copied : t.copy}</span>
+              </button>
+            </InfoItem>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-14">
-            {site.bookingUrl && (
-              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 text-white font-medium">
-                <Calendar size={18} aria-hidden />
-                {t.bookCall}
+            <InfoItem icon={<MapPin size={24} aria-hidden />} title={ui.location}>
+              <p className="mb-2">{location}</p>
+              <LocalTime locale={locale} labels={{ mine: time.mine, yours: time.yours, same: time.same }} />
+            </InfoItem>
+
+            <div className="flex flex-wrap gap-3" data-reveal>
+              {site.bookingUrl && (
+                <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover">
+                  <Calendar size={16} aria-hidden />
+                  {t.bookCall}
+                </a>
+              )}
+              {cvUrl && (
+                <a href={cvUrl} download className={pill}>
+                  <Download size={16} aria-hidden />
+                  {t.downloadCv}
+                </a>
+              )}
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={pill}>
+                <Linkedin size={16} aria-hidden />
+                {t.linkedin}
               </a>
-            )}
-            {cvUrl && (
-              <a href={cvUrl} download className={secondaryButton}>
-                <Download size={18} aria-hidden />
-                {t.downloadCv}
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className={pill}>
+                <Github size={16} aria-hidden />
+                {t.github}
               </a>
-            )}
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
-              <Linkedin size={18} aria-hidden />
-              {t.linkedin}
-              <ExternalLink size={14} aria-hidden />
-            </a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
-              <Github size={18} aria-hidden />
-              {t.github}
-              <ExternalLink size={14} aria-hidden />
-            </a>
+            </div>
           </div>
-        </div>
 
-        <div className={`max-w-2xl mx-auto p-6 md:p-8 rounded-xl ${isDarkMode ? 'bg-gray-800/60 border border-gray-700' : 'bg-white border border-gray-200 shadow-lg'}`}>
-          <ContactForm locale={locale} t={t.form} isDarkMode={isDarkMode} idPrefix="contact" />
+          <div className="rounded-2xl border border-line bg-surface p-6 md:p-9 lg:col-span-7" data-reveal>
+            <ContactForm locale={locale} t={t.form} idPrefix="contact" />
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactSection;
+}
