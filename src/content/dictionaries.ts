@@ -115,8 +115,9 @@ const projectBase: ProjectBase[] = [
   },
   {
     slug: 'aire-libre-firearms-catalog',
-    tech: ['Next.js', 'Payload CMS', 'CRM API integration', 'WhatsApp chatbot', 'Vercel', 'schema.org'],
+    tech: ['Next.js', 'Payload CMS', 'Claude API', 'WhatsApp AI chatbot', 'CRM API integration', 'Vercel', 'schema.org'],
     flagship: true,
+    badge: 'enhanced',
     url: 'https://airelibregt.com/',
     images: [
       { src: '/projects/airelibre-1.jpg', width: 1600, height: 1200, alt: { en: 'Aire Libre home page with search by brand, caliber or model', es: 'Portada de Aire Libre con búsqueda por marca, calibre o modelo' } },
@@ -234,21 +235,21 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
     },
     'aire-libre-firearms-catalog': {
       title: 'Aire Libre — Sales Ecosystem for a Formal Firearms Retailer',
-      summary: 'Built for Aumenta (professional services contract). Aire Libre, a formal firearms retailer in Guatemala with 8 physical stores, went from a website with no dynamic data to a sales ecosystem: a CMS-driven catalog, a WhatsApp chatbot, a CRM connected over API, and an ad manager for the banners on the site. The purchase and the DIGECAM legal process are completed in store.',
-      metric: '5 firearms sold through the WhatsApp bot in the first 2 weeks — with no paid ads',
+      summary: 'Built for Aumenta (professional services contract). Aire Libre, a formal firearms retailer in Guatemala with 8 physical stores, went from a website with no dynamic data to a sales ecosystem: a catalog managed in Payload CMS, a WhatsApp chatbot powered by Claude, a CRM connected over API, and an ad manager for the banners on the site. The purchase and the DIGECAM legal process are completed in store.',
+      metric: '5 firearms sold through the Claude-powered WhatsApp bot in the first 2 weeks — with no paid ads',
       challenge: 'The store had a website with no dynamic data: products could not be updated without a developer, and visitors had no direct way to turn interest into a sale. The goal was a site the team could run on its own and that would hand every interested customer to sales.',
       details: [
         'Catalog of 150+ product pages across 7 categories, with search by brand, caliber, or model',
         'Payload CMS admin where the team manages products, categories, promotions, and site content',
         'API connection to the client’s CRM, so leads from the site reach the sales team',
-        'WhatsApp chatbot that takes the quote requests coming from every product and section, instead of an online checkout — matching how regulated sales work in Guatemala',
+        'AI chatbot on WhatsApp, connected to Claude, that takes the quote requests coming from every product and section instead of an online checkout — matching how regulated sales work in Guatemala',
         'Ad manager for the promotional banners and pop-ups shown on the site',
         'Store locator for the 8 branches, a DIGECAM compliance page, and the Aire Libre Club page',
         'Product structured data (schema.org) and an XML sitemap for search engines',
       ],
       results: [
-        'From a website with no dynamic data to a sales ecosystem: catalog, chatbot, CRM, and ad manager working together',
-        '5 firearms sold from the website through the WhatsApp bot in the first 2 weeks, without paid advertising',
+        'From a website with no dynamic data to a sales ecosystem: catalog, AI chatbot, CRM, and ad manager working together',
+        '5 firearms sold from the website through the Claude-powered WhatsApp bot in the first 2 weeks, without paid advertising',
       ],
     },
     'aumenta-tasks-telegram-bot': {
@@ -423,21 +424,21 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
     },
     'aire-libre-firearms-catalog': {
       title: 'Aire Libre — Ecosistema de Ventas para una Armería Formal',
-      summary: 'Desarrollado para Aumenta (contrato de servicios profesionales). Aire Libre, armería formal en Guatemala con 8 sucursales físicas, pasó de una web sin datos dinámicos a un ecosistema de cierre de ventas: catálogo administrado desde un CMS, chatbot de WhatsApp, conexión por API con su CRM y un administrador de publicidad para los banners del sitio. La compra y el trámite legal ante DIGECAM se completan en tienda.',
-      metric: '5 armas vendidas por el bot de WhatsApp en las primeras 2 semanas, sin pauta',
+      summary: 'Desarrollado para Aumenta (contrato de servicios profesionales). Aire Libre, armería formal en Guatemala con 8 sucursales físicas, pasó de una web sin datos dinámicos a un ecosistema de cierre de ventas: catálogo administrado en Payload CMS, chatbot de WhatsApp con IA de Claude, conexión por API con su CRM y un administrador de publicidad para los banners del sitio. La compra y el trámite legal ante DIGECAM se completan en tienda.',
+      metric: '5 armas vendidas por el bot de WhatsApp con Claude en las primeras 2 semanas, sin pauta',
       challenge: 'La tienda tenía una web sin datos dinámicos: no se podían actualizar productos sin un desarrollador y el visitante no tenía un camino directo para convertir su interés en una venta. El objetivo era un sitio que el equipo pudiera manejar solo y que llevara a cada cliente interesado hasta ventas.',
       details: [
         'Catálogo de más de 150 fichas de producto en 7 categorías, con búsqueda por marca, calibre o modelo',
         'Administrador en Payload CMS donde el equipo gestiona productos, categorías, promociones y contenido del sitio',
         'Conexión por API con el CRM del cliente, para que los leads del sitio lleguen al equipo de ventas',
-        'Chatbot de WhatsApp que recibe las cotizaciones desde cada producto y sección, en lugar de un pago en línea, acorde a cómo funciona la venta regulada en Guatemala',
+        'Chatbot con IA en WhatsApp, conectado a Claude, que recibe las cotizaciones desde cada producto y sección en lugar de un pago en línea, acorde a cómo funciona la venta regulada en Guatemala',
         'Administrador de publicidad para los banners y ventanas promocionales del sitio',
         'Página de sucursales (8 tiendas), página de cumplimiento DIGECAM y página del Club Aire Libre',
         'Datos estructurados de producto (schema.org) y sitemap XML para buscadores',
       ],
       results: [
-        'De una web sin datos dinámicos a un ecosistema de ventas: catálogo, chatbot, CRM y administrador de publicidad trabajando juntos',
-        '5 armas vendidas desde la web por medio del bot de WhatsApp en las primeras 2 semanas, sin pauta publicitaria',
+        'De una web sin datos dinámicos a un ecosistema de ventas: catálogo, chatbot con IA, CRM y administrador de publicidad trabajando juntos',
+        '5 armas vendidas desde la web por medio del bot de WhatsApp con Claude en las primeras 2 semanas, sin pauta publicitaria',
       ],
     },
     'aumenta-tasks-telegram-bot': {
