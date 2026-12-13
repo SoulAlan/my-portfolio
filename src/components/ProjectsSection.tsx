@@ -18,6 +18,7 @@ import {
   Send,
   ShoppingBag,
   Sparkles,
+  Store,
   Ticket,
   Zap,
   type LucideIcon,
@@ -45,7 +46,8 @@ const filters: Record<Filter, (p: Project) => boolean> = {
 const coverIcons: Record<string, LucideIcon> = {
   'adventist-church-guatemala': Church,
   'manyconnect-lead-routing': Route,
-  'morpheus-whatsapp-platform': MessageCircle,
+  'leadquality-whatsapp-platform': MessageCircle,
+  'aire-libre-firearms-catalog': Store,
   'shopify-fel-ecommerce': ShoppingBag,
   'cinema-ticketing-platform': Ticket,
   'sap-quotation-platform': FileSpreadsheet,

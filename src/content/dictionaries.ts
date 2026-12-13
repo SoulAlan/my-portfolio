@@ -44,6 +44,10 @@ const projectBase: ProjectBase[] = [
     tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'MariaDB', 'NextAuth', 'TipTap', 'Leaflet', 'Live audio streaming'],
     flagship: true,
     url: 'https://adventistas.org.gt/',
+    images: [
+      { src: '/projects/adventistas-1.jpg', width: 1600, height: 1200, alt: { en: 'Home page of the Adventist Church in Guatemala with the live radio player', es: 'Portada de la Iglesia Adventista en Guatemala con el reproductor de radio en vivo' } },
+      { src: '/projects/adventistas-2.jpg', width: 1600, height: 1200, alt: { en: 'Church finder, prayer requests and resources section', es: 'Sección de buscador de iglesias, peticiones de oración y recursos' } },
+    ],
   },
   {
     slug: 'manyconnect-lead-routing',
@@ -54,12 +58,15 @@ const projectBase: ProjectBase[] = [
     urlRequiresLogin: true,
   },
   {
-    slug: 'morpheus-whatsapp-platform',
+    slug: 'leadquality-whatsapp-platform',
     tech: ['Next.js 16', 'Fastify', 'PostgreSQL', 'Zod', 'WhatsApp Cloud API', 'Groq · Claude · OpenAI · Gemini', 'n8n', 'React Flow', 'React Native (Expo)', 'Docker'],
     flagship: true,
     badge: 'enhanced',
-    url: 'https://morpheus-pied.vercel.app/admin',
-    urlRequiresLogin: true,
+    url: 'https://leadquality.ai',
+    images: [
+      { src: '/projects/leadquality-1.jpg', width: 1600, height: 1200, alt: { en: 'LeadQuality home page: one WhatsApp inbox answered with AI', es: 'Portada de LeadQuality: una bandeja de WhatsApp atendida con IA' } },
+      { src: '/projects/leadquality-2.jpg', width: 1600, height: 1200, alt: { en: 'LeadQuality section for businesses that sell over WhatsApp', es: 'Sección de LeadQuality para negocios que venden por WhatsApp' } },
+    ],
   },
   {
     slug: 'shopify-fel-ecommerce',
@@ -73,6 +80,10 @@ const projectBase: ProjectBase[] = [
     tech: ['PHP', 'JavaScript', 'QR Integration', 'Payment APIs'],
     flagship: true,
     badge: 'performance',
+    url: 'https://albacinema.com.gt/',
+    images: [
+      { src: '/projects/albacinema-1.jpg', width: 1600, height: 1200, alt: { en: 'AlbaCinema now-showing billboard', es: 'Cartelera de AlbaCinema' } },
+    ],
   },
   {
     slug: 'sap-quotation-platform',
@@ -95,8 +106,22 @@ const projectBase: ProjectBase[] = [
   },
   {
     slug: 'luzea-real-estate-landing',
+    images: [
+      { src: '/projects/luzea-1.jpg', width: 1600, height: 1200, alt: { en: 'Luzea landing page hero', es: 'Portada de la landing de Luzea' } },
+      { src: '/projects/luzea-2.jpg', width: 1600, height: 1200, alt: { en: 'House vs. apartment comparison table on the Luzea landing', es: 'Tabla comparativa casa vs. apartamento en la landing de Luzea' } },
+    ],
     tech: ['Next.js', 'React', 'TypeScript', 'Motion', 'schema.org', 'Google Tag Manager', 'Webhooks'],
     url: 'https://proyectos.luzeaapartamentos.gt/',
+  },
+  {
+    slug: 'aire-libre-firearms-catalog',
+    tech: ['Next.js', 'Payload CMS', 'CRM API integration', 'WhatsApp chatbot', 'Vercel', 'schema.org'],
+    flagship: true,
+    url: 'https://airelibregt.com/',
+    images: [
+      { src: '/projects/airelibre-1.jpg', width: 1600, height: 1200, alt: { en: 'Aire Libre home page with search by brand, caliber or model', es: 'Portada de Aire Libre con búsqueda por marca, calibre o modelo' } },
+      { src: '/projects/airelibre-2.jpg', width: 1600, height: 1200, alt: { en: 'Shopping profiles and official brands on Aire Libre', es: 'Perfiles de compra y marcas oficiales en Aire Libre' } },
+    ],
   },
   {
     slug: 'aumenta-tasks-telegram-bot',
@@ -168,9 +193,9 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
         'Demo tenants with fictitious brands and a simulated inbox, so the sales team can present the product without exposing client data',
       ],
     },
-    'morpheus-whatsapp-platform': {
-      title: 'Morpheus — Multi-Tenant WhatsApp Customer Service Platform with AI',
-      summary: "Built for Aumenta (professional services contract); in production with Aumenta's clients. A SaaS where an AI assistant answers customers on WhatsApp instantly, hands them to the right advisor, and shows the business in real time who is waiting, how fast the team replies, and which conversations end in a sale. It grew out of ChatCenter, its alpha version (an in-house WhatsApp inbox with an AI bot), and absorbs ManyConnect’s lead routing, removing the dependency on ManyChat.",
+    'leadquality-whatsapp-platform': {
+      title: 'LeadQuality — Multi-Tenant WhatsApp Customer Service Platform with AI',
+      summary: "Built for Aumenta (professional services contract); in production with Aumenta's clients. A SaaS (formerly Morpheus) where an AI assistant answers customers on WhatsApp instantly, hands them to the right advisor, and shows the business in real time who is waiting, how fast the team replies, and which conversations end in a sale. It grew out of ChatCenter, its alpha version (an in-house WhatsApp inbox with an AI bot), and absorbs ManyConnect’s lead routing, removing the dependency on ManyChat.",
       metric: 'Each business picks Groq, Claude, OpenAI, or Gemini',
       details: [
         'Own WhatsApp channel on the Meta Cloud API: inbound and outbound messages, attachments, approved templates, and bulk sends from Excel',
@@ -207,6 +232,25 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
         'schema.org ApartmentComplex and FAQPage data, Open Graph image, sitemap, and Google Tag Manager for campaign tracking',
       ],
     },
+    'aire-libre-firearms-catalog': {
+      title: 'Aire Libre — Sales Ecosystem for a Formal Firearms Retailer',
+      summary: 'Built for Aumenta (professional services contract). Aire Libre, a formal firearms retailer in Guatemala with 8 physical stores, went from a website with no dynamic data to a sales ecosystem: a CMS-driven catalog, a WhatsApp chatbot, a CRM connected over API, and an ad manager for the banners on the site. The purchase and the DIGECAM legal process are completed in store.',
+      metric: '5 firearms sold through the WhatsApp bot in the first 2 weeks — with no paid ads',
+      challenge: 'The store had a website with no dynamic data: products could not be updated without a developer, and visitors had no direct way to turn interest into a sale. The goal was a site the team could run on its own and that would hand every interested customer to sales.',
+      details: [
+        'Catalog of 150+ product pages across 7 categories, with search by brand, caliber, or model',
+        'Payload CMS admin where the team manages products, categories, promotions, and site content',
+        'API connection to the client’s CRM, so leads from the site reach the sales team',
+        'WhatsApp chatbot that takes the quote requests coming from every product and section, instead of an online checkout — matching how regulated sales work in Guatemala',
+        'Ad manager for the promotional banners and pop-ups shown on the site',
+        'Store locator for the 8 branches, a DIGECAM compliance page, and the Aire Libre Club page',
+        'Product structured data (schema.org) and an XML sitemap for search engines',
+      ],
+      results: [
+        'From a website with no dynamic data to a sales ecosystem: catalog, chatbot, CRM, and ad manager working together',
+        '5 firearms sold from the website through the WhatsApp bot in the first 2 weeks, without paid advertising',
+      ],
+    },
     'aumenta-tasks-telegram-bot': {
       title: 'Aumenta Tasks — Telegram Bot for Team Task Management',
       summary: 'Contribution to Aumenta’s internal task platform (PHP), built by a small team. I built the Telegram bot that lets the team receive, create, update, and close tasks from Telegram without opening the web app, and supported the real-time chat over Socket.IO.',
@@ -233,7 +277,7 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
       ],
     },
     'cinema-ticketing-platform': {
-      title: 'High-Traffic Cinema Booking & Ticketing Platform',
+      title: 'AlbaCinema — High-Traffic Cinema Booking & Ticketing Platform',
       summary: 'National cinema chain booking platform with multi-provider payment reconciliation. QR ticketing system, advanced schedule filters, and production payment error resolution.',
       metric: 'Hundreds of daily transactions',
       details: [
@@ -338,9 +382,9 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
         'Empresas de demostración con marcas ficticias y una bandeja simulada, para que el equipo comercial presente el producto sin exponer datos de clientes',
       ],
     },
-    'morpheus-whatsapp-platform': {
-      title: 'Morpheus — Plataforma Multiempresa de Atención por WhatsApp con IA',
-      summary: 'Desarrollado para Aumenta (contrato de servicios profesionales); en producción con clientes de Aumenta. Un SaaS donde un asistente con IA atiende al cliente por WhatsApp al instante, lo pasa al asesor correcto y le muestra al negocio en tiempo real quién espera, cuánto tarda su equipo en responder y qué conversaciones terminan en venta. Nace de ChatCenter, su versión alfa (una bandeja de WhatsApp propia con bot de IA), e incorpora la asignación de leads de ManyConnect, eliminando la dependencia de ManyChat.',
+    'leadquality-whatsapp-platform': {
+      title: 'LeadQuality — Plataforma Multiempresa de Atención por WhatsApp con IA',
+      summary: 'Desarrollado para Aumenta (contrato de servicios profesionales); en producción con clientes de Aumenta. Un SaaS (antes llamado Morpheus) donde un asistente con IA atiende al cliente por WhatsApp al instante, lo pasa al asesor correcto y le muestra al negocio en tiempo real quién espera, cuánto tarda su equipo en responder y qué conversaciones terminan en venta. Nace de ChatCenter, su versión alfa (una bandeja de WhatsApp propia con bot de IA), e incorpora la asignación de leads de ManyConnect, eliminando la dependencia de ManyChat.',
       metric: 'Cada negocio elige Groq, Claude, OpenAI o Gemini',
       details: [
         'Canal propio de WhatsApp sobre la Cloud API de Meta: mensajes entrantes y salientes, adjuntos, plantillas aprobadas y envíos masivos desde Excel',
@@ -377,6 +421,25 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
         'Datos schema.org de tipo ApartmentComplex y FAQPage, imagen Open Graph, sitemap y Google Tag Manager para medir campañas',
       ],
     },
+    'aire-libre-firearms-catalog': {
+      title: 'Aire Libre — Ecosistema de Ventas para una Armería Formal',
+      summary: 'Desarrollado para Aumenta (contrato de servicios profesionales). Aire Libre, armería formal en Guatemala con 8 sucursales físicas, pasó de una web sin datos dinámicos a un ecosistema de cierre de ventas: catálogo administrado desde un CMS, chatbot de WhatsApp, conexión por API con su CRM y un administrador de publicidad para los banners del sitio. La compra y el trámite legal ante DIGECAM se completan en tienda.',
+      metric: '5 armas vendidas por el bot de WhatsApp en las primeras 2 semanas, sin pauta',
+      challenge: 'La tienda tenía una web sin datos dinámicos: no se podían actualizar productos sin un desarrollador y el visitante no tenía un camino directo para convertir su interés en una venta. El objetivo era un sitio que el equipo pudiera manejar solo y que llevara a cada cliente interesado hasta ventas.',
+      details: [
+        'Catálogo de más de 150 fichas de producto en 7 categorías, con búsqueda por marca, calibre o modelo',
+        'Administrador en Payload CMS donde el equipo gestiona productos, categorías, promociones y contenido del sitio',
+        'Conexión por API con el CRM del cliente, para que los leads del sitio lleguen al equipo de ventas',
+        'Chatbot de WhatsApp que recibe las cotizaciones desde cada producto y sección, en lugar de un pago en línea, acorde a cómo funciona la venta regulada en Guatemala',
+        'Administrador de publicidad para los banners y ventanas promocionales del sitio',
+        'Página de sucursales (8 tiendas), página de cumplimiento DIGECAM y página del Club Aire Libre',
+        'Datos estructurados de producto (schema.org) y sitemap XML para buscadores',
+      ],
+      results: [
+        'De una web sin datos dinámicos a un ecosistema de ventas: catálogo, chatbot, CRM y administrador de publicidad trabajando juntos',
+        '5 armas vendidas desde la web por medio del bot de WhatsApp en las primeras 2 semanas, sin pauta publicitaria',
+      ],
+    },
     'aumenta-tasks-telegram-bot': {
       title: 'Tareas de Aumenta — Bot de Telegram para Gestionar el Trabajo del Equipo',
       summary: 'Aporte a la plataforma interna de tareas de Aumenta (PHP), desarrollada por un equipo pequeño. Construí el bot de Telegram con el que el equipo recibe, crea, actualiza y cierra tareas desde Telegram sin abrir la web, y apoyé en el chat en tiempo real con Socket.IO.',
@@ -403,7 +466,7 @@ const projectText: Record<Locale, Record<string, ProjectText>> = {
       ],
     },
     'cinema-ticketing-platform': {
-      title: 'Plataforma de Reservas y Boletería para Cadena de Cines Nacional',
+      title: 'AlbaCinema — Plataforma de Reservas y Boletería para Cadena de Cines Nacional',
       summary: 'Plataforma de venta de butacas para una cadena de cines nacional con varios proveedores de pago. Boletería con QR, filtros avanzados de horarios y resolución de errores de pago en producción.',
       metric: 'Cientos de transacciones al día',
       details: [
@@ -559,32 +622,32 @@ const dictionaries = {
         {
           title: 'Visual flow builder',
           body: 'Drag-and-drop canvas (React Flow) where each business decides what happens in its WhatsApp conversations: keyword, ad, and template-button triggers, questions that save customer data, conditions, waits, and handoffs. Published versions never change, so a conversation in progress finishes on its own version.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'AI replies by intent',
           body: 'An "Answer with AI" step returns structured output with an intent and a reply. When it detects an intent it exits through that branch; otherwise it answers from the business’s own knowledge base (up to 20,000 characters) and waits. If the AI fails, the conversation moves on with a note instead of breaking.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Assistant that can launch flows',
           body: 'The assistant starts a flow when it fits — to send the exact product sheet or image — and keeps answering with that context. It validates and saves the data it collects into the customer record, and hands the chat to a person when needed; a human reply pauses the bot.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Bring your own model',
           body: 'Each business uses the platform’s AI or its own key for Groq, Anthropic, OpenAI, or Google. Keys are tested before saving and stored encrypted, every call records its tokens, and Claude calls use prompt caching. If a business’s key fails, the chat goes to the team instead of silently using the platform’s key.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'n8n as engine or as a step',
           body: 'Per-business n8n webhooks signed with a 2-minute JWT bound to the request body. Bot turns are idempotent per message in Postgres, message bursts are grouped, and a failed call retries once before pausing the bot and leaving a note for the team in the conversation.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Follow-ups and drop-off metrics',
           body: 'Automatic re-contact when a customer leaves a flow halfway (after 5 minutes to 23 hours, once per silence), plus per-exit counts and a "where they drop off" view so the business can fix the step that loses people.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Scheduled automations',
@@ -601,7 +664,7 @@ const dictionaries = {
     flowGame: {
       eyebrow: 'Interactive demo',
       title: 'Build the flow to reach me',
-      intro: 'A mini version of the flow builder I made for Morpheus, built with the same library (React Flow). Connect the steps 1 → 2 → 3 so a WhatsApp lead reaches me. One connection is wrong: remove it first.',
+      intro: 'A mini version of the flow builder I made for LeadQuality, built with the same library (React Flow). Connect the steps 1 → 2 → 3 so a WhatsApp lead reaches me. One connection is wrong: remove it first.',
       howTo: 'Drag from a step’s outgoing dot to the incoming dot of the next step. On a phone, tap one dot and then the other. Tap a connection to remove it.',
       nodes: {
         trigger: { title: 'WhatsApp message', sub: 'Start · any message' },
@@ -642,7 +705,7 @@ const dictionaries = {
           title: 'Technology & Automation Coordinator',
           company: 'Aumenta · professional services contract',
           period: '2026 — Present',
-          description: 'Promoted in 2026 to coordinate Aumenta’s technology and automation work. I design and build the agency’s WhatsApp and AI platforms (Morpheus, ManyConnect), its automations with n8n and LLMs, internal tools such as the Telegram bot for task management, and client sites such as Luzea — using AI-assisted workflows every day.',
+          description: 'Promoted in 2026 to coordinate Aumenta’s technology and automation work. I design and build the agency’s WhatsApp and AI platforms (LeadQuality, ManyConnect), its automations with n8n and LLMs, internal tools such as the Telegram bot for task management, and client sites such as Luzea and Aire Libre — using AI-assisted workflows every day.',
           highlights: ['WhatsApp Cloud API · AI bots', 'n8n · LLM integrations · MCP', 'React Native (Expo)', 'Node.js · Fastify · Next.js · PHP'],
         },
         {
@@ -815,32 +878,32 @@ const dictionaries = {
         {
           title: 'Constructor visual de flujos',
           body: 'Lienzo de arrastrar y soltar (React Flow) donde cada negocio decide qué pasa en sus conversaciones de WhatsApp: inicios por palabra clave, anuncio o botón de plantilla, preguntas que guardan datos del cliente, condiciones, esperas y pase a un asesor. Las versiones publicadas no cambian, así una conversación a la mitad termina con su propia versión.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Respuestas con IA por intención',
           body: 'Un paso "Responder con IA" devuelve una salida estructurada con la intención y la respuesta. Si detecta una intención, sale por esa rama; si no, responde con la información del propio negocio (hasta 20.000 caracteres) y espera. Si la IA falla, la conversación sigue con una nota en lugar de romperse.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Asistente que lanza flujos',
           body: 'El asistente inicia un flujo cuando conviene, para enviar la ficha o imagen exacta del producto, y sigue respondiendo con ese contexto. Valida y guarda en la ficha del cliente los datos que recoge, y pasa el chat a una persona cuando hace falta; si alguien del equipo responde, el bot se pausa.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Cada negocio elige su modelo',
           body: 'Cada negocio usa la IA de la plataforma o su propia clave de Groq, Anthropic, OpenAI o Google. Las claves se prueban antes de guardarse y quedan cifradas, cada llamada registra sus tokens y las llamadas a Claude usan caché del prompt. Si la clave de un negocio falla, el chat pasa al equipo en vez de usar en silencio la clave de la plataforma.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'n8n como motor o como paso',
           body: 'Webhooks de n8n por negocio firmados con un JWT de 2 minutos atado al cuerpo de la petición. Los turnos del bot son idempotentes por mensaje en Postgres, las ráfagas de mensajes se agrupan y una llamada fallida se reintenta una vez antes de pausar el bot y dejarle una nota al equipo en la conversación.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Re-contacto y métricas de abandono',
           body: 'Re-contacto automático cuando el cliente deja un flujo a medias (de 5 minutos a 23 horas, una vez por silencio), más conteos por salida y una vista de "dónde abandonan" para que el negocio corrija el paso que pierde gente.',
-          project: 'morpheus-whatsapp-platform',
+          project: 'leadquality-whatsapp-platform',
         },
         {
           title: 'Automatizaciones programadas',
@@ -857,7 +920,7 @@ const dictionaries = {
     flowGame: {
       eyebrow: 'Demo interactiva',
       title: 'Arma el flujo para llegar a mí',
-      intro: 'Una versión mini del constructor de flujos que hice para Morpheus, con la misma librería (React Flow). Conecta los pasos 1 → 2 → 3 para que un lead de WhatsApp llegue hasta mí. Hay una conexión equivocada: quítala primero.',
+      intro: 'Una versión mini del constructor de flujos que hice para LeadQuality, con la misma librería (React Flow). Conecta los pasos 1 → 2 → 3 para que un lead de WhatsApp llegue hasta mí. Hay una conexión equivocada: quítala primero.',
       howTo: 'Arrastra desde el punto de salida de un paso hasta el punto de entrada del siguiente. En el celular, toca un punto y luego el otro. Toca una conexión para quitarla.',
       nodes: {
         trigger: { title: 'Mensaje de WhatsApp', sub: 'Inicio · cualquier mensaje' },
@@ -898,7 +961,7 @@ const dictionaries = {
           title: 'Coordinador de Tecnología y Automatizaciones',
           company: 'Aumenta · contrato de servicios profesionales',
           period: '2026 — Presente',
-          description: 'Promovido en 2026 para coordinar el trabajo de tecnología y automatizaciones de Aumenta. Diseño y construyo las plataformas de WhatsApp e IA de la agencia (Morpheus, ManyConnect), sus automatizaciones con n8n y modelos de lenguaje, herramientas internas como el bot de Telegram para gestionar tareas y sitios para clientes como Luzea, usando flujos asistidos por IA todos los días.',
+          description: 'Promovido en 2026 para coordinar el trabajo de tecnología y automatizaciones de Aumenta. Diseño y construyo las plataformas de WhatsApp e IA de la agencia (LeadQuality, ManyConnect), sus automatizaciones con n8n y modelos de lenguaje, herramientas internas como el bot de Telegram para gestionar tareas y sitios para clientes como Luzea y Aire Libre, usando flujos asistidos por IA todos los días.',
           highlights: ['WhatsApp Cloud API · bots con IA', 'n8n · integración de LLMs · MCP', 'React Native (Expo)', 'Node.js · Fastify · Next.js · PHP'],
         },
         {

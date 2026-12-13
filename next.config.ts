@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.alancifuentes.com/:path*",
         statusCode: 301,
       },
+      {
+        // Morpheus was renamed to LeadQuality.
+        source: "/:locale(en|es)/projects/morpheus-whatsapp-platform",
+        destination: "/:locale/projects/leadquality-whatsapp-platform",
+        permanent: true,
+      },
     ];
   },
 };
